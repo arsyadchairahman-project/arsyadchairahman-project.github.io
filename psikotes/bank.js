@@ -1,4 +1,4 @@
-/* Bank soal latihan psikotes (tes kemampuan: deret angka, hitungan, verbal, logika).
+/* Bank soal latihan psikotes (tes kemampuan: deret angka, hitungan, verbal, logika, pola gambar).
    Setiap template membangkitkan soal dari RNG ber-seed, jadi tiap paket berbeda.
    Antarmuka sama dengan bank CF1/CF2 sehingga dipakai oleh ../quiz/app.js. */
 (function (root) {
@@ -267,11 +267,126 @@
   ];
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
+
+  // ---------- 5. Pola gambar (SVG, gaya CFIT) ----------
+  var SW = 'stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"';
+  function box(inner, w, h) {
+    w = w || 64; h = h || 64;
+    return '<svg class="fig" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" aria-hidden="true" focusable="false">' +
+      '<rect x="1" y="1" width="' + (w - 2) + '" height="' + (h - 2) + '" rx="6" fill="none" stroke="currentColor" stroke-opacity=".25"/>' + inner + '</svg>';
+  }
+  function qbox() { return box('<text x="32" y="42" text-anchor="middle" font-size="28" font-weight="700" fill="currentColor" font-family="system-ui,sans-serif">?</text>'); }
+  function row(figs) { return '<div class="figrow">' + figs.join('') + '</div>'; }
+  var CHIRAL = [
+    '-12,-18 14,-18 14,-10 -4,-10 -4,-3 8,-3 8,4 -4,4 -4,18 -12,18',   // huruf F
+    '-12,-18 -4,-18 16,-9 -4,0 -4,18 -12,18'                            // bendera
+  ];
+  function norm(a) { return ((a % 360) + 360) % 360; }
+  // bentuk tak simetris; m = -1 berarti dicerminkan (setelah dicermin baru diputar)
+  function chiral(k, rot, m) {
+    return box('<polygon points="' + CHIRAL[k] + '" transform="translate(32 32) rotate(' + norm(rot) + ') scale(' + m + ' 1)" fill="currentColor" fill-opacity=".18" ' + SW + '/>');
+  }
+  function poly(cx, cy, r, sides, solid) {
+    if (sides === 0) return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + (solid ? 'currentColor' : 'none') + '" ' + SW + '/>';
+    var pts = [];
+    for (var i = 0; i < sides; i++) { var t = -Math.PI / 2 + i * 2 * Math.PI / sides; pts.push((cx + r * Math.cos(t)).toFixed(1) + ',' + (cy + r * Math.sin(t)).toFixed(1)); }
+    return '<polygon points="' + pts.join(' ') + '" fill="' + (solid ? 'currentColor' : 'none') + '" ' + SW + '/>';
+  }
+  function dots(nDot, solid) { // 1–9 titik pada grid 3×3, urutan baca
+    var h = '';
+    for (var i = 0; i < nDot; i++) h += '<circle cx="' + (16 + 16 * (i % 3)) + '" cy="' + (16 + 16 * Math.floor(i / 3)) + '" r="5.5" fill="' + (solid ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2"/>';
+    return box(h);
+  }
+  var SHAPES = [{ s: 0, nm: 'lingkaran' }, { s: 4, nm: 'persegi' }, { s: 3, nm: 'segitiga' }];
+  function cellFig(shape, cnt) {
+    var h = '', gap = 17, x0 = 32 - (cnt - 1) * gap / 2;
+    for (var i = 0; i < cnt; i++) {
+      var cx = x0 + i * gap;
+      h += shape.s === 4 ? '<rect x="' + (cx - 6) + '" y="26" width="12" height="12" fill="none" ' + SW + '/>' : poly(cx, shape.s === 3 ? 33 : 32, shape.s === 3 ? 8 : 6.5, shape.s, false);
+    }
+    return h;
+  }
+  // posisi: 4 sudut (titik hitam) dan 4 sisi tengah (persegi kecil), urut searah jarum jam
+  var CORNER = [[14, 14], [50, 14], [50, 50], [14, 50]], EDGE = [[32, 14], [50, 32], [32, 50], [14, 32]];
+  function posFig(c, e) {
+    return box('<circle cx="' + CORNER[c][0] + '" cy="' + CORNER[c][1] + '" r="6" fill="currentColor"/>' +
+      '<rect x="' + (EDGE[e][0] - 6) + '" y="' + (EDGE[e][1] - 6) + '" width="12" height="12" fill="none" ' + SW + '/>');
+  }
+  function arah(d) { return d > 0 ? 'searah jarum jam' : 'berlawanan arah jarum jam'; }
+
+  var G = [
+    { id: 'rotasi', topic: 'Rotasi bertahap', gen: function (r) {
+      var k = r.int(0, 1), a0 = 45 * r.int(0, 7), step = r.pick([45, 90, -45, -90]), f = [];
+      for (var i = 0; i < 4; i++) f.push(chiral(k, a0 + i * step, 1));
+      var c = a0 + 4 * step;
+      return { q: 'Gambar mana yang melanjutkan deret ini?' + row(f.concat(qbox())), correct: chiral(k, c, 1),
+        wrong: [chiral(k, c, -1), chiral(k, c + step, 1), chiral(k, c - step, 1), chiral(k, c + 180, 1)],
+        sol: 'Bentuknya berputar ' + Math.abs(step) + '° ' + arah(step) + ' setiap langkah. Gambar berikutnya diputar ' + Math.abs(step) + '° lagi dari gambar keempat.',
+        fast: 'Ikuti satu bagian yang mudah dilihat (misalnya ujung yang paling panjang). Hati-hati pilihan yang posisinya benar tapi <b>dicerminkan</b>: itu jebakan paling umum.' };
+    } },
+    { id: 'jumlah', topic: 'Jumlah dan arsiran', gen: function (r) {
+      var d = r.pick([1, 1, 2]), a = d === 2 ? 1 : r.int(1, 4), solid0 = r() < 0.5, f = [];
+      for (var i = 0; i < 4; i++) f.push(dots(a + i * d, (i % 2 === 0) === solid0));
+      var c = a + 4 * d, sc = solid0; // indeks 4 genap
+      return { q: 'Gambar mana yang melanjutkan deret ini?' + row(f.concat(qbox())), correct: dots(c, sc),
+        wrong: [dots(c, !sc), dots(c - 1, sc), c < 9 ? dots(c + 1, sc) : dots(c - 2, sc), dots(c - d, !sc)],
+        sol: 'Ada dua aturan sekaligus: jumlah lingkaran bertambah ' + d + ' (' + [a, a + d, a + 2 * d, a + 3 * d].join(', ') + ', jadi berikutnya <b>' + c + '</b>), dan isinya bergantian ' + (solid0 ? 'hitam-putih' : 'putih-hitam') + ', jadi berikutnya <b>' + (sc ? 'hitam' : 'putih') + '</b>.',
+        fast: 'Di soal gambar, cek satu atribut per kali: jumlah, bentuk, arsiran, posisi, arah. Biasanya ada dua atribut yang berubah bersamaan.' };
+    } },
+    { id: 'matriks', topic: 'Matriks 3×3', gen: function (r) {
+      var S = shuffle(SHAPES, r), C = shuffle([1, 2, 3], r), sh = r() < 0.5 ? 1 : 2, h = '';
+      for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) {
+        var ox = j * 64, oy = i * 64;
+        h += '<rect x="' + (ox + 2) + '" y="' + (oy + 2) + '" width="60" height="60" rx="5" fill="none" stroke="currentColor" stroke-opacity=".25"/>';
+        if (i === 2 && j === 2) { h += '<text x="' + (ox + 32) + '" y="' + (oy + 42) + '" text-anchor="middle" font-size="28" font-weight="700" fill="currentColor" font-family="system-ui,sans-serif">?</text>'; continue; }
+        h += '<g transform="translate(' + ox + ' ' + oy + ')">' + cellFig(S[(i * sh + j) % 3], C[j]) + '</g>';
+      }
+      var grid = '<div class="figrow"><svg class="fig mtx" viewBox="0 0 192 192" width="192" height="192" aria-hidden="true" focusable="false">' + h + '</svg></div>';
+      var ans = S[(2 * sh + 2) % 3], one = function (s, c) { return box(cellFig(s, c)); };
+      var others = S.filter(function (x) { return x !== ans; });
+      return { q: 'Gambar mana yang tepat untuk mengisi tanda tanya?' + grid, correct: one(ans, C[2]),
+        wrong: [one(others[0], C[2]), one(others[1], C[2]), one(ans, C[0]), one(ans, C[1])],
+        sol: 'Setiap baris dan setiap kolom memuat ketiga bentuk tepat satu kali, jadi kotak terakhir harus <b>' + ans.nm + '</b> (bentuk yang belum ada di baris ketiga). Jumlah bentuk ditentukan kolom: kolom ketiga selalu berisi <b>' + C[2] + '</b>.',
+        fast: 'Di matriks, baca per baris lalu per kolom. Cari atribut yang tetap dalam satu kolom dan atribut yang "berputar" (masing-masing muncul sekali).' };
+    } },
+    { id: 'cermin', topic: 'Bayangan cermin', gen: function (r) {
+      var k = r.int(0, 1), a = 45 * r.int(0, 7);
+      // cermin tegak di kanan: x → −x, sehingga rotasi a menjadi −a dan bentuk terbalik
+      return { q: 'Gambar mana yang merupakan <b>bayangan cermin</b> dari gambar ini jika cermin diletakkan tegak di sebelah kanannya?' + row([chiral(k, a, 1)]),
+        correct: chiral(k, -a, -1),
+        wrong: [chiral(k, a, 1), chiral(k, a + 90, 1), chiral(k, a + 180, 1), chiral(k, 180 - a, -1)],
+        sol: 'Cermin tegak membalik kiri dan kanan saja: bagian yang menghadap kanan sekarang menghadap kiri, sedangkan atas dan bawah tetap. Pilihan yang hanya diputar bukan bayangan cermin, dan pilihan yang terbalik atas-bawah adalah cermin mendatar.',
+        fast: 'Bayangkan gambar dilipat ke samping seperti membuka buku. Cek satu ciri: ke arah mana bagian terpanjang menghadap.' };
+    } },
+    { id: 'beda', topic: 'Gambar yang berbeda', gen: function (r) {
+      var k = r.int(0, 1), angs = shuffle([0, 45, 90, 135, 180, 225, 270, 315], r);
+      return { q: 'Empat gambar di pilihan jawaban sama, hanya diputar. Satu gambar berbeda. Mana yang berbeda?',
+        correct: chiral(k, angs[4], -1), wrong: [0, 1, 2, 3].map(function (i) { return chiral(k, angs[i], 1); }),
+        sol: 'Empat gambar adalah bentuk yang sama dengan sudut putar berbeda. Satu gambar adalah <b>bayangan cerminnya</b>, dan bayangan cermin tidak bisa didapat hanya dengan memutar.',
+        fast: 'Putar gambar di kepala sampai bagian terpanjangnya tegak ke atas, lalu cek ke kiri atau ke kanan arah tonjolannya. Yang arahnya lain adalah jawabannya.' };
+    } },
+    { id: 'posisi', topic: 'Posisi bergerak', gen: function (r) {
+      var c0 = r.int(0, 3), e0 = r.int(0, 3), dc = r.pick([1, -1]), de = r.pick([1, -1, 2]), f = [];
+      var m4 = function (x) { return ((x % 4) + 4) % 4; };
+      for (var i = 0; i < 4; i++) f.push(posFig(m4(c0 + i * dc), m4(e0 + i * de)));
+      var c = m4(c0 + 4 * dc), e = m4(e0 + 4 * de), seen = {}, wrong = [];
+      seen[c + ',' + e] = 1;
+      [[c, e + 1], [c + 1, e], [c - 1, e], [c, e - 1], [c + 2, e], [c, e + 2], [c + 1, e + 1]].forEach(function (p) {
+        var key = m4(p[0]) + ',' + m4(p[1]);
+        if (wrong.length < 4 && !seen[key]) { seen[key] = 1; wrong.push(posFig(m4(p[0]), m4(p[1]))); }
+      });
+      return { q: 'Gambar mana yang melanjutkan deret ini?' + row(f.concat(qbox())), correct: posFig(c, e), wrong: wrong,
+        sol: 'Titik hitam pindah 1 sudut ' + arah(dc) + ' setiap langkah. Persegi kecil pindah ' + Math.abs(de) + ' sisi ' + (de === 2 ? '(selalu ke sisi seberang)' : arah(de)) + '. Gerakkan keduanya sekali lagi dari gambar keempat.',
+        fast: 'Lacak tiap benda secara terpisah. Jangan mencoba melihat seluruh gambar sekaligus.' };
+    } }
+  ];
+
   var SECTIONS = [
     { no: 1, name: 'Deret angka', range: '' },
     { no: 2, name: 'Hitungan', range: '' },
     { no: 3, name: 'Verbal', range: '' },
-    { no: 4, name: 'Logika', range: '' }
+    { no: 4, name: 'Logika', range: '' },
+    { no: 5, name: 'Pola gambar', range: '' }
   ];
   var T = [];
   D.forEach(function (t) { T.push({ id: t.id, sec: 1, topic: t.topic, gen: t.gen }); });
@@ -283,6 +398,7 @@
   T.push({ id: 'ana1', sec: 3, topic: 'Analogi', gen: verbal(ANA, 0, 'ana') });
   T.push({ id: 'ana2', sec: 3, topic: 'Analogi', gen: verbal(ANA, 1, 'ana') });
   LG.forEach(function (t) { T.push({ id: t.id, sec: 4, topic: t.topic, gen: t.gen }); });
+  G.forEach(function (t) { T.push({ id: t.id, sec: 5, topic: t.topic, gen: t.gen }); });
 
   var LETTERS = ['a', 'b', 'c', 'd', 'e'];
   function buildPaper(seed) {
