@@ -27,6 +27,17 @@
   .fig{display:block;color:var(--ink);flex:none}
   .figrow .fig:not(.mtx){width:clamp(48px,14vw,64px);height:auto}
   .otext .fig{width:56px;height:56px}
+  .fc{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin:var(--s4) 0}
+  .fc[hidden],.fc-run[hidden]{display:none}
+  #fcResult .tbl{margin-bottom:var(--s4)}
+  .fc-run{display:grid;scroll-margin-top:72px;gap:var(--s3);margin:var(--s4) 0;max-width:640px}
+  .fc-top{display:flex;align-items:center;gap:var(--s3)}
+  .fc-track{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+  .fc-track i{display:block;height:100%;width:100%;background:var(--accent)}
+  .fc-opt{appearance:none;display:flex;gap:var(--s3);align-items:center;text-align:left;width:100%;min-height:72px;padding:var(--s3) var(--s4);border:1px solid var(--line-strong);border-radius:var(--r2);background:var(--surface);color:var(--ink);font:inherit;font-size:1.0625rem;cursor:pointer}
+  .fc-opt:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .fc-opt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){.fc-track i{transition:none!important}}
   .pauli-flash{animation:pf .25s ease-out}
   @keyframes pf{from{background:var(--accent-soft)}to{background:var(--surface)}}
   @media (prefers-reduced-motion:reduce){.pauli-flash{animation:none}}
@@ -36,13 +47,14 @@
 <div class="wrap">
   <header>
     <h1>Latihan Psikotes</h1>
-    <p class="sub">32 soal tes kemampuan seperti di psikotes rekrutmen: deret angka, hitungan, verbal, logika, dan pola gambar. Setiap paket memakai angka dan kata yang berbeda. Kunci dan pembahasan muncul setelah dinilai. Ada juga latihan Pauli/Kraepelin interaktif.</p>
+    <p class="sub">32 soal tes kemampuan seperti di psikotes rekrutmen: deret angka, hitungan, verbal, logika, dan pola gambar. Setiap paket memakai angka dan kata yang berbeda. Kunci dan pembahasan muncul setelah dinilai. Ada juga latihan Pauli/Kraepelin dan latihan memilih cepat untuk tes kepribadian.</p>
   </header>
 
   <div class="tabbar" id="tabbar">
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="t-quiz" aria-controls="p-quiz" aria-selected="true"><span class="long">Kerjakan soal</span><span class="short">Soal</span><span class="tab-ctx" id="tabCtx" hidden></span></button>
     <button class="tab" role="tab" id="t-pauli" aria-controls="p-pauli" aria-selected="false"><span class="long">Latihan Pauli</span><span class="short">Pauli</span></button>
+    <button class="tab" role="tab" id="t-pilih" aria-controls="p-pilih" aria-selected="false"><span class="long">Pilih cepat</span><span class="short">Pilih</span></button>
     <button class="tab" role="tab" id="t-tips" aria-controls="p-tips" aria-selected="false">Tips</button>
   </div>
   </div>
@@ -103,6 +115,19 @@
     </div>
   </section>
 
+  <section class="panel" id="p-pilih" role="tabpanel" aria-labelledby="t-pilih" hidden>
+    <h2>Latihan pilih cepat (tes kepribadian)</h2>
+    <p>Setiap soal berisi dua pernyataan tentang gaya kerja. Pilih yang <b>lebih sering kamu lakukan</b>, bukan yang terdengar lebih bagus. Waktunya <b>5 detik</b> per soal. Kalau habis, soal terlewat. Beberapa pasangan akan muncul lagi dengan urutan dibalik untuk mengecek konsistensi.</p>
+    <div class="fc" id="fcIntro"><button class="btn" id="fcStart" type="button">Mulai (30 soal, ±2 menit)</button><span class="note">Keyboard: A atau 1, B atau 2</span></div>
+    <div class="fc-run" id="fcRun" hidden>
+      <div class="fc-top"><span class="note">Soal <b id="fcNo">1/30</b></span><div class="fc-track" aria-hidden="true"><i id="fcFill"></i></div></div>
+      <button class="fc-opt" id="fcA" type="button"><span class="let" aria-hidden="true">A</span><span class="fc-t"></span></button>
+      <button class="fc-opt" id="fcB" type="button"><span class="let" aria-hidden="true">B</span><span class="fc-t"></span></button>
+    </div>
+    <div id="fcResult"></div>
+    <div class="callout"><p><b>Tidak ada kunci jawaban.</b> Pernyataan di sini dibuat untuk latihan, bukan butir tes PAPI, EPPS, atau DISC asli. Di tes sungguhan, jawab dengan sudut pandang yang sama: dirimu saat bekerja, dalam kondisi normal.</p></div>
+  </section>
+
   <section class="panel" id="p-tips" role="tabpanel" aria-labelledby="t-tips" hidden>
     <h2>Apa saja yang perlu dilatih</h2>
     <div class="tbl stack"><table>
@@ -112,7 +137,7 @@
         <tr><td>Pauli/Kraepelin</td><td>Ya, sedikit. Cukup supaya terbiasa dengan ritmenya.</td></tr>
         <tr><td>Pola gambar (CFIT, IST)</td><td>Ya. Bentuk soalnya terbatas, jadi cepat naik setelah kenal polanya.</td></tr>
         <tr><td>Verbal dan logika</td><td>Secukupnya. Kenali bentuk soal dan jebakannya.</td></tr>
-        <tr><td>Kepribadian (DISC, EPPS, dll.)</td><td>Tidak perlu. Jawab jujur dan konsisten.</td></tr>
+        <tr><td>Kepribadian (PAPI, DISC, EPPS)</td><td>Tidak ada jawaban yang perlu dihafal. Latih saja kecepatan memutuskan di tab Pilih cepat.</td></tr>
         <tr><td>Menggambar (orang, pohon, Wartegg)</td><td>Tidak perlu. Gambar dengan rapi dan lengkap.</td></tr>
       </tbody>
     </table></div>
@@ -152,5 +177,6 @@
 <script>window.QUIZ = { bank: window.PsikotesBank, key: 'psikotes', minutes: 35 };</script>
 <script src="../quiz/app.js?v=202612031500"></script>
 <script src="pauli.js?v=202612031500"></script>
+<script src="pilih.js?v=202612031500"></script>
 </body>
 </html>
