@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Latihan Psikotes</title>
+<meta name="description" content="Latihan psikotes: deret angka, hitungan, verbal, logika, dan Pauli/Kraepelin, dengan beberapa paket, kunci jawaban, dan pembahasan.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../quiz/style.css?v=202612040900">
+<style>
+  .pauli{display:grid;gap:var(--s4)}
+  .pauli-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2,10px);padding:var(--s5);display:grid;gap:var(--s4);justify-items:center;text-align:center}
+  .pauli-col{font:700 clamp(40px,10vw,64px)/1.05 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;display:grid;gap:var(--s1)}
+  .pauli-col .prev{color:var(--muted);font-size:.45em;font-weight:500}
+  .pauli-col .line{width:1.6em;height:2px;background:var(--ink);margin:var(--s1) auto 0;justify-self:center}
+  .pauli-stat{display:flex;gap:var(--s5);color:var(--muted);font-size:14px;flex-wrap:wrap;justify-content:center}
+  .pauli-stat b{color:var(--ink)}
+  .keypad{display:grid;grid-template-columns:repeat(5,minmax(48px,64px));gap:var(--s2)}
+  .keypad button{appearance:none;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:8px;min-height:52px;font:600 22px/1 system-ui,sans-serif;cursor:pointer}
+  .keypad button:active{background:var(--accent-soft)}
+  .keypad button:disabled{opacity:.45;cursor:default}
+  .pauli-bars{display:flex;align-items:flex-end;gap:6px;height:120px;margin-top:28px;width:100%;max-width:520px;border-bottom:1px solid var(--line)}
+  .pauli-bars i{flex:1;max-width:48px;background:var(--accent);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+  .pauli-bars i span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font:600 11px/1 system-ui,sans-serif;color:var(--muted);font-style:normal}
+  .pauli-flash{animation:pf .25s ease-out}
+  @keyframes pf{from{background:var(--accent-soft)}to{background:var(--surface)}}
+  @media (prefers-reduced-motion:reduce){.pauli-flash{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Latihan Psikotes</h1>
+    <p class="sub">26 soal tes kemampuan seperti di psikotes rekrutmen: deret angka, hitungan, verbal, dan logika. Setiap paket memakai angka dan kata yang berbeda. Kunci dan pembahasan muncul setelah dinilai. Ada juga latihan Pauli/Kraepelin interaktif.</p>
+  </header>
+
+  <div class="tabbar" id="tabbar">
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t-quiz" aria-controls="p-quiz" aria-selected="true"><span class="long">Kerjakan soal</span><span class="short">Soal</span><span class="tab-ctx" id="tabCtx" hidden></span></button>
+    <button class="tab" role="tab" id="t-pauli" aria-controls="p-pauli" aria-selected="false"><span class="long">Latihan Pauli</span><span class="short">Pauli</span></button>
+    <button class="tab" role="tab" id="t-tips" aria-controls="p-tips" aria-selected="false">Tips</button>
+  </div>
+  </div>
+
+  <section class="panel" id="p-quiz" role="tabpanel" aria-labelledby="t-quiz">
+    <div class="setup">
+      <div class="setup-grid">
+        <span class="setup-label" id="lbl-paket">Paket</span>
+        <div class="seg paket" id="paket" role="group" aria-labelledby="lbl-paket"></div>
+        <span class="setup-label" id="lbl-mode">Mode</span>
+        <div class="seg" role="group" aria-labelledby="lbl-mode">
+          <button data-mode="ujian" aria-pressed="true">Ujian · 30 menit</button>
+          <button data-mode="latihan" aria-pressed="false">Latihan</button>
+        </div>
+        <span class="setup-label" id="lbl-order">Urutan</span>
+        <div class="seg" role="group" aria-labelledby="lbl-order">
+          <button data-order="topik" aria-pressed="true">Per bagian</button>
+          <button data-order="acak" aria-pressed="false">Diacak</button>
+        </div>
+      </div>
+      <div class="setup-foot">
+        <span class="code" id="paketInfo"></span>
+        <span class="foot-actions">
+          <button class="linkbtn" id="copy" type="button">Salin tautan paket</button>
+          <button class="linkbtn" id="reset" type="button">Ulang paket</button>
+        </span>
+      </div>
+      <details class="jump" id="jump">
+        <summary>Lompat ke soal</summary>
+        <nav class="grid-nav" id="nav" aria-label="Nomor soal"></nav>
+      </details>
+    </div>
+    <div id="result"></div>
+    <div id="list"></div>
+  </section>
+
+  <section class="panel" id="p-pauli" role="tabpanel" aria-labelledby="t-pauli" hidden>
+    <h2>Latihan Pauli/Kraepelin</h2>
+    <p>Jumlahkan angka atas dan angka bawah, lalu ketik <b>angka satuannya saja</b> (7 + 5 = 12, ketik <b>2</b>). Setelah menjawab, angka bawah naik ke atas dan muncul angka baru. Pakai keyboard angka atau tombol di bawah. Yang dinilai: jumlah jawaban, ketelitian, dan <b>kestabilan kecepatan</b> dari waktu ke waktu.</p>
+    <div class="pauli">
+      <div class="setup">
+        <div class="setup-grid">
+          <span class="setup-label" id="lbl-dur">Durasi</span>
+          <div class="seg" role="group" aria-labelledby="lbl-dur" id="pDur">
+            <button data-dur="60" aria-pressed="false">1 menit</button>
+            <button data-dur="180" aria-pressed="true">3 menit</button>
+            <button data-dur="300" aria-pressed="false">5 menit</button>
+          </div>
+        </div>
+      </div>
+      <div class="pauli-card" id="pCard">
+        <div class="pauli-stat" aria-live="polite"><span>Sisa <b id="pLeft">03:00</b></span><span>Dijawab <b id="pDone">0</b></span><span>Benar <b id="pRight">0</b></span></div>
+        <div class="pauli-col" aria-live="polite" aria-atomic="true"><span class="prev" id="pPrev">&nbsp;</span><span id="pTop">–</span><span id="pBot">–</span><span class="line"></span></div>
+        <div class="keypad" id="pKeys"></div>
+        <button class="btn" id="pStart" type="button">Mulai</button>
+      </div>
+      <div id="pResult"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-tips" role="tabpanel" aria-labelledby="t-tips" hidden>
+    <h2>Apa saja yang perlu dilatih</h2>
+    <div class="tbl stack"><table>
+      <thead><tr><th>Jenis tes</th><th>Perlu latihan?</th></tr></thead>
+      <tbody>
+        <tr><td>Deret angka dan hitungan</td><td>Ya, prioritas utama. Paling bisa ditingkatkan dengan latihan.</td></tr>
+        <tr><td>Pauli/Kraepelin</td><td>Ya, sedikit. Cukup supaya terbiasa dengan ritmenya.</td></tr>
+        <tr><td>Verbal dan logika</td><td>Secukupnya. Kenali bentuk soal dan jebakannya.</td></tr>
+        <tr><td>Kepribadian (DISC, EPPS, dll.)</td><td>Tidak perlu. Jawab jujur dan konsisten.</td></tr>
+        <tr><td>Menggambar (orang, pohon, Wartegg)</td><td>Tidak perlu. Gambar dengan rapi dan lengkap.</td></tr>
+      </tbody>
+    </table></div>
+    <h2>Saat mengerjakan</h2>
+    <ul>
+      <li><b>Kerjakan yang mudah dulu.</b> Kalau satu soal macet lebih dari 30–60 detik, lewati dan kembali nanti.</li>
+      <li><b>Deret angka:</b> cek berurutan: selisih tetap, perkalian, selisih yang berpola, dua operasi bergantian, lalu dua deret yang disisipkan.</li>
+      <li><b>Logika:</b> waspadai kata <i>sebagian</i> dan pola "jika P maka Q, ternyata Q". Keduanya biasanya berarti tidak dapat disimpulkan.</li>
+      <li><b>Pauli:</b> jaga ritme tetap sama dari awal sampai akhir. Yang dinilai kestabilan, bukan hanya kecepatan.</li>
+      <li><b>Kepribadian:</b> pernyataan sering diulang dengan kalimat berbeda untuk mengecek konsistensi.</li>
+    </ul>
+    <h2>Yang dibawa saat tes offline</h2>
+    <ul>
+      <li>KTP, pensil 2B, penghapus, rautan, dan pulpen (bawa cadangan).</li>
+      <li>CV cetak untuk berjaga-jaga, air minum, dan makanan ringan.</li>
+      <li>Datang 30–45 menit lebih awal, tidur cukup, dan sarapan.</li>
+    </ul>
+    <div class="callout"><p><b>Ini latihan, bukan bocoran.</b> Soal di halaman ini dibuat untuk mengenali bentuk soal tes kemampuan yang umum. Soal di tes sungguhan bisa berbeda bentuk dan tingkat kesulitannya.</p></div>
+  </section>
+</div>
+
+<div class="bar" id="bar">
+  <div class="track" aria-hidden="true"><i id="trackFill"></i></div>
+  <div class="in">
+    <div class="stat">
+      <span class="count" id="progress">0/26 dijawab</span>
+      <span class="timer" id="timer" title="Timer mulai saat soal pertama dijawab">Sisa 30:00</span>
+    </div>
+    <div class="actions">
+      <button class="btn ghost" id="cancel" type="button" hidden>Batalkan</button>
+      <button class="btn" id="submit"><span class="long">Selesai &amp; nilai</span><span class="short">Selesai</span></button>
+    </div>
+  </div>
+</div>
+
+<script src="bank.js?v=202612040900"></script>
+<script>window.QUIZ = { bank: window.PsikotesBank, key: 'psikotes', minutes: 30 };</script>
+<script src="../quiz/app.js?v=202612040900"></script>
+<script src="pauli.js?v=202612040900"></script>
+</body>
+</html>

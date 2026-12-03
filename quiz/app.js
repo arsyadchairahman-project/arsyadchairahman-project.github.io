@@ -75,7 +75,7 @@
         if (sc) {
           var cnt = view.filter(function(x){ return x.sec === q.sec; }).length;
           var hd = document.createElement('div'); hd.className = 'secdiv';
-          hd.innerHTML = '<h2><span class="secno">' + sc.no + '</span>' + sc.name + '</h2><span>' + cnt + ' soal · bobot silabus ' + sc.range + '</span>';
+          hd.innerHTML = '<h2><span class="secno">' + sc.no + '</span>' + sc.name + '</h2><span>' + cnt + ' soal' + (sc.range ? ' · bobot silabus ' + sc.range : '') + '</span>';
           list.appendChild(hd);
         }
       }
@@ -83,8 +83,8 @@
       var card = document.createElement('article'); card.className = 'q'; card.id = 'q' + q.no;
       card.setAttribute('aria-labelledby', 'h' + q.no);
       var h = '<div class="qhead"><span class="qno" id="h' + q.no + '">Soal ' + (idx+1) + '</span>' +
-        '<span class="conf' + (q.conf === 'Tinggi' ? ' hi' : '') + '">' + (q.conf === 'Baru' ? 'Topik silabus, belum pernah keluar' : q.conf === 'SOA' ? 'Pola SOA, belum dipakai PAI' : q.conf === 'Variasi' ? 'Model variasi latihan' : 'Peluang keluar ' + q.conf.toLowerCase()) + '</span></div>' +
-        '<div class="qtopic">Silabus ' + q.syl + ' · ' + q.topic + '</div>' +
+        (q.badge === '' ? '' : '<span class="conf' + (q.conf === 'Tinggi' ? ' hi' : '') + '">' + (q.conf === 'Baru' ? 'Topik silabus, belum pernah keluar' : q.conf === 'SOA' ? 'Pola SOA, belum dipakai PAI' : q.conf === 'Variasi' ? 'Model variasi latihan' : 'Peluang keluar ' + q.conf.toLowerCase()) + '</span>') + '</div>' +
+        '<div class="qtopic">' + (q.syl ? 'Silabus ' + q.syl + ' · ' : '') + q.topic + '</div>' +
         '<div class="qtext">' + q.q + '</div><div class="opts" role="radiogroup" aria-labelledby="h' + q.no + '">';
       q.options.forEach(function(o, i){
         var cls = 'opt' + (a === i ? ' sel' : '') + (show ? ' locked' : '');
@@ -99,7 +99,7 @@
           '<div class="sol"><h4>Pembahasan</h4>' + prettify(q.sol) + '</div>' +
           (q.fast ? '<div class="fast"><h4>Cara cepat</h4>' + prettify(q.fast) + '</div>' : '') + '</div>';
       }
-      h += '<div class="qfoot"><span class="src">Pola serupa: ' + q.src + '</span>' +
+      h += '<div class="qfoot"><span class="src">' + (q.src ? 'Pola serupa: ' + q.src : '') + '</span>' +
         (a !== undefined && !show ? '<button class="linkbtn clear" type="button">Hapus jawaban</button>' : '') + '</div>';
       card.innerHTML = h;
       card.querySelectorAll('input').forEach(function(inp){
@@ -166,8 +166,9 @@
       '<p>' + (pctv >= 80 ? 'Sudah di zona aman. Lanjut ke paket lain untuk memastikan hasil ini konsisten, bukan kebetulan.' :
                pctv >= 60 ? 'Masih di batas aman. Fokuskan latihan pada topik yang salah di bawah sebelum pindah ke paket lain.' :
                'Masih jauh dari aman. Pelajari ulang konsep tiap topik yang salah, jangan hanya mencocokkan pembahasan.') + '</p>';
-    h += '<h3>Per bagian silabus</h3><div class="tbl"><table><thead><tr><th>Bagian</th><th>Bobot silabus</th><th>Benar</th></tr></thead><tbody>';
-    sec.forEach(function(x){ h += '<tr><td>' + x.sc.no + '. ' + x.sc.name + '</td><td>' + x.sc.range + '</td><td>' + x.r + '/' + x.t + '</td></tr>'; });
+    var hasRange = B.sections.some(function(sc){ return sc.range; });
+    h += '<h3>' + (hasRange ? 'Per bagian silabus' : 'Per bagian') + '</h3><div class="tbl"><table><thead><tr><th>Bagian</th>' + (hasRange ? '<th>Bobot silabus</th>' : '') + '<th>Benar</th></tr></thead><tbody>';
+    sec.forEach(function(x){ h += '<tr><td>' + x.sc.no + '. ' + x.sc.name + '</td>' + (hasRange ? '<td>' + x.sc.range + '</td>' : '') + '<td>' + x.r + '/' + x.t + '</td></tr>'; });
     h += '</tbody></table></div>';
     if (weak.length) {
       h += '<h3>Topik yang perlu diperbaiki</h3><div class="tbl"><table><thead><tr><th>Topik</th><th>Benar</th></tr></thead><tbody>';
@@ -207,7 +208,7 @@
 
   function tick(){
     if (state.mode !== 'ujian') return;
-    var total = 180*60, used = state.start ? Math.floor((Date.now() - state.start)/1000) : 0, left = Math.max(0, total - used);
+    var total = (CFG.minutes || 180)*60, used = state.start ? Math.floor((Date.now() - state.start)/1000) : 0, left = Math.max(0, total - used);
     var mmss = String(Math.floor(left/60)).padStart(2,'0') + ':' + String(left%60).padStart(2,'0');
     $('timer').textContent = state.submitted ? 'Ujian selesai' : 'Sisa ' + mmss;
     if (left === 0 && !state.submitted && state.start) { state.submitted = true; save(); renderList(); renderResult(); }
@@ -219,7 +220,7 @@
   document.querySelectorAll('[data-src]').forEach(function(b){ b.onclick = function(){ if (b.dataset.src === 'soa' && !B.buildSoaPaper) { alert('Versi halaman ini belum termuat penuh. Muat ulang halaman (tarik ke bawah di HP, atau Ctrl+Shift+R di laptop), lalu coba lagi.'); return; } state.src = b.dataset.src; history.replaceState(null, '', urlFor()); load(); window.scrollTo({top:0}); }; });
   $('reset').onclick = resetPaper;
   $('cancel').onclick = cancelAttempt;
-  $('calcBtn').onclick = function(){ if (window.QuizCalc && QuizCalc.toggle) QuizCalc.toggle(); };
+  if ($('calcBtn')) $('calcBtn').onclick = function(){ if (window.QuizCalc && QuizCalc.toggle) QuizCalc.toggle(); };
   $('copy').onclick = function(){
     var url = link();
     var done = function(){ toast('Tautan paket disalin.'); };
