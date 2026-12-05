@@ -328,6 +328,10 @@ h3.sub {
 .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem 1.5rem; margin: 1.5rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule); max-width: 44rem; font-size: var(--s-sm); }
 .meta dt { font-family: var(--f-mono); font-size: var(--s-xs); color: var(--muted); }
 .meta dd { margin: 0.15rem 0 0; }
+.shot { margin: 1.75rem 0 0; max-width: 44rem; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 0 0 1px var(--rule), 0 6px 18px -10px rgba(15, 63, 74, 0.35); }
+.shot figcaption { margin-top: 0.5rem; font-size: var(--s-xs); color: var(--muted); }
+.panel .more + .more { margin-left: 0.5rem; }
 .more { display: inline-flex; margin-top: 1.25rem; }
 
 /* Scenario explorer: the 2x2 premium table is the control */
@@ -489,7 +493,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       <div class="about">
         <div class="prose">
           <p>I'm Arsyad, an actuarial science graduate from IPB University. I have worked on both sides of Indonesian insurance: inside an insurer at ASEI, and at the deposit insurer LPS on insurer financial data.</p>
-          <p>My thesis on annuity pricing is solo work. The other projects on this page were done in teams of four.</p>
+          <p>My thesis on annuity pricing is solo work, and the HR analytics project is a personal one. The other projects on this page were done in teams of four.</p>
           <dl class="hl" aria-label="Highlights">
             <div><dt>3 internships</dt><dd>Insurer, deposit insurer and bank: ASEI, LPS, BRI</dd></div>
             <div><dt>800+ statements</dt><dd>Insurer financial statements standardized at LPS</dd></div>
@@ -504,7 +508,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <tr><th scope="row">Reserving and pricing</th><td><a href="#exp-asei">ASEI internship</a> · <a href="#projects" data-open="thesis">Thesis</a></td></tr>
             <tr><th scope="row">Stochastic and risk modeling</th><td><a href="#projects" data-open="thesis">CIR model</a> · <a href="#projects" data-open="montecarlo">VaR / TVaR</a> <span class="team">team</span> · <a href="#projects" data-open="options">Option hedging</a> <span class="team">team</span></td></tr>
             <tr><th scope="row">Data validation in Python</th><td><a href="#exp-lps">LPS internship</a></td></tr>
-            <tr><th scope="row">Dashboards and reporting</th><td><a href="#exp-bri">BRI internship</a></td></tr>
+            <tr><th scope="row">SQL cleaning and analysis</th><td><a href="#projects" data-open="hr">HR analytics</a></td></tr>
+            <tr><th scope="row">Dashboards and reporting</th><td><a href="#exp-bri">BRI internship</a> · <a href="#projects" data-open="hr">Power BI dashboard</a></td></tr>
           </tbody>
         </table>
       </div>
@@ -613,12 +618,13 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
   <section id="projects" class="band">
     <div class="wrap">
-      <div class="sec-head"><h2>Research &amp; projects</h2><p>One solo thesis and three course projects done in teams of four</p></div>
+      <div class="sec-head"><h2>Research &amp; projects</h2><p>A solo thesis, a personal SQL project and three course projects done in teams of four</p></div>
       <div class="browser">
         <div class="tabcol">
-        <p class="hint" id="tabs-hint">4 projects. Pick one to open it.</p>
+        <p class="hint" id="tabs-hint">5 projects. Pick one to open it.</p>
         <div class="tabs" role="tablist" aria-label="Projects" aria-describedby="tabs-hint">
           <button class="tab" role="tab" id="tab-thesis" aria-controls="p-thesis" aria-selected="true" data-key="thesis"><b>Reversionary Annuity Pricing</b><span>Thesis · Life contingencies</span></button>
+          <button class="tab" role="tab" id="tab-hr" aria-controls="p-hr" aria-selected="false" tabindex="-1" data-key="hr"><b>HR Analytics with SQL</b><span>Personal · SQL, Power BI</span></button>
           <button class="tab" role="tab" id="tab-montecarlo" aria-controls="p-montecarlo" aria-selected="false" tabindex="-1" data-key="montecarlo"><b>Monte Carlo Variance Reduction</b><span>Team of 4 · Risk modeling</span></button>
           <button class="tab" role="tab" id="tab-options" aria-controls="p-options" aria-selected="false" tabindex="-1" data-key="options"><b>Option Spreads for Gold Futures</b><span>Team of 4 · Derivatives</span></button>
           <button class="tab" role="tab" id="tab-pca" aria-controls="p-pca" aria-selected="false" tabindex="-1" data-key="pca"><b>PCA and Machine Learning</b><span>Team of 4 · ML</span></button>
@@ -672,6 +678,40 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             </dl>
             <ul class="tags"><li>Multi-life contingencies</li><li>CIR model</li><li>OLS</li><li>MAPE</li><li>TMI 2023</li></ul>
             <a class="ghost more" href="https://drive.google.com/file/d/1QIe2NTbcRRrfP33RXW3Hjyrlln9e9J6V/view?usp=sharing" target="_blank" rel="noopener">Read the thesis ↗</a>
+          </article>
+
+          <article class="panel" role="tabpanel" id="p-hr" aria-labelledby="tab-hr">
+            <h3>HR Analytics: Turnover, Performance and Pay</h3>
+            <p class="byline">SQL and Power BI · Dec 2026</p>
+            <p class="credit">Personal project · synthetic HR dataset from NgulikData, used with permission</p>
+            <p class="sum">Answered four questions a head of HR would ask, using five tables (500 employees, 1,500 salary records, 600 performance reviews): where turnover is highest, whether leavers were low performers, whether high scores earn bigger raises, and whether payroll fits each department's budget. Cleaned and analysed the data in MySQL, saved one view per question, and built a one-page Power BI dashboard.</p>
+            <table class="ledger">
+              <thead><tr><th scope="col">Result</th><th scope="col">Value</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">Exit rate in Design, Frontend and Product vs. company average</th><td>24–27% vs 18.1%</td></tr>
+              <tr><th scope="row">Leavers vs. stayers whose latest performance score is below 3</th><td>30.6% vs 45.6%</td></tr>
+              <tr><th scope="row">Pay rise after a review, score 4 and above vs. below 3</th><td>7.9% vs 8.1%</td></tr>
+              </tbody>
+            </table>
+            <figure class="shot">
+              <a href="assets/projects/hr-dashboard.webp" target="_blank" rel="noopener"><img src="assets/projects/hr-dashboard.webp" width="1600" height="1078" loading="lazy" alt="Power BI dashboard with four charts: exit rate by department, budget per employee against average salary, share of low scores among leavers and stayers, and average pay rise by score group"></a>
+              <figcaption>The Power BI dashboard. Chart labels are in Indonesian. Tap to enlarge.</figcaption>
+            </figure>
+            <p class="panel-h">What the analysis found</p>
+            <ol class="findings">
+              <li><span><b>Product teams lose the most people.</b> A quarter of Design, Frontend and Product staff have left, against 18.1% company-wide.</span></li>
+              <li><span><b>Leavers were not the weak performers.</b> Their latest scores averaged 3.44, against 3.24 for those who stayed.</span></li>
+              <li><span><b>Pay rises do not follow performance.</b> The top score group got the smallest average raise, with or without one outlier.</span></li>
+              <li><span><b>The budget figures cannot be used as a payroll budget.</b> Budget per employee varies 11× across departments while average pay varies 1.7×.</span></li>
+            </ol>
+            <dl class="meta">
+              <div><dt>Data quality</dt><dd>8 issues handled first, including 601 mixed-format dates and 72 invalid reviews</dd></div>
+              <div><dt>Method</dt><dd>MySQL staging tables, JOIN and CASE, window functions (ROW_NUMBER, LAG), views</dd></div>
+              <div><dt>Limits</dt><dd>Synthetic data, no exit dates, small samples; patterns, not causes</dd></div>
+            </dl>
+            <ul class="tags"><li>MySQL</li><li>Window functions</li><li>Data cleaning</li><li>Power BI</li><li>HR analytics</li></ul>
+            <a class="ghost more" href="https://github.com/arsyadchairahman-project/hr-analytics-ptxyz" target="_blank" rel="noopener">View on GitHub ↗</a>
+            <a class="ghost more" href="https://github.com/arsyadchairahman-project/hr-analytics-ptxyz/blob/main/deck/hr_analytics_ptxyz_deck.pdf" target="_blank" rel="noopener">Read the deck ↗</a>
           </article>
 
           <article class="panel" role="tabpanel" id="p-montecarlo" aria-labelledby="tab-montecarlo">
