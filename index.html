@@ -354,6 +354,49 @@ h3.sub {
 .out p { margin: 0; font-size: var(--s-sm); color: var(--muted); }
 .out p b { color: var(--ink); font-weight: 600; }
 
+/* HR explorer: the four questions are the control; bars report detail on hover, focus or tap */
+.hrq { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; margin: 0; padding: 0; border: 0; }
+.hrq legend { font-size: var(--s-xs); color: var(--muted); padding: 0 0 0.5rem; }
+.hrq label { position: relative; display: block; border: 1px solid var(--rule); border-radius: 6px; padding: 0.6rem 0.7rem; cursor: pointer; background: var(--bg); }
+.hrq label:hover { border-color: var(--accent); }
+.hrq input { position: absolute; opacity: 0; pointer-events: none; }
+.hrq .n { display: block; font-size: var(--s-xs); color: var(--muted); line-height: 1.3; }
+.hrq .v { display: block; font-family: var(--f-display); font-weight: 700; font-size: clamp(1.05rem, 1.9vw, 1.25rem); font-variant-numeric: tabular-nums; margin-top: 0.2rem; }
+.hrq label:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--bg)); }
+.hrq label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hrc { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.hrc h4 { margin: 0; font-family: var(--f-display); font-weight: 700; font-size: var(--s-md, 1.1rem); line-height: 1.25; }
+.hrc .sub { margin: 0.25rem 0 0.75rem; font-size: var(--s-xs); color: var(--muted); }
+.key { display: flex; gap: 1rem; margin: -0.25rem 0 0.6rem; padding: 0; list-style: none; font-size: var(--s-xs); color: var(--muted); }
+.key[hidden] { display: none; }
+.key li::before { content: ""; display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 2px; margin-right: 0.35rem; vertical-align: -0.05rem; background: var(--bar); }
+.bars { --bar: color-mix(in srgb, var(--muted) 30%, transparent); --hi: var(--accent); position: relative; margin: 0; padding: 0; list-style: none; }
+.key .k-hi { --bar: var(--accent); } .key .k-lo { --bar: color-mix(in srgb, var(--muted) 30%, transparent); }
+.hb { display: grid; grid-template-columns: minmax(6.5rem, 10.5rem) minmax(0, 1fr); align-items: center; gap: 0.75rem; width: 100%; padding: 0.2rem 0.3rem; margin: 0; border: 0; border-radius: 4px; background: none; font: inherit; color: var(--ink); text-align: left; cursor: default; }
+.hb:hover, .hb:focus-visible, .hb.on { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.hb:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+.hb .lab { font-size: var(--s-xs); line-height: 1.25; text-align: right; }
+.hb .trk { position: relative; display: grid; gap: 2px; }
+.hb .bar { display: flex; align-items: center; gap: 0.4rem; min-height: 1rem; font-size: var(--s-xs); font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+.hb .bar i { display: block; height: 1rem; width: var(--w); border-radius: 0 2px 2px 0; background: var(--bar); transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.hb .bar.hi i { background: var(--hi); }
+.hb .bar.hi { color: var(--ink); font-weight: 600; }
+.bars.two .hb .bar { min-height: 0; line-height: 1; font-size: 0.75rem; } .bars.two .hb .bar i { height: 0.7rem; }
+.bars.two .hb { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.bars.cols .hb { padding: 0.35rem 0.3rem; } .bars.cols .hb .bar i { height: 1.6rem; } .bars.cols .hb .bar { font-family: var(--f-display); font-weight: 700; font-size: 1rem; }
+.hb .bar b { font-weight: inherit; position: relative; z-index: 1; padding: 0 0.15rem; margin-left: -0.15rem; border-radius: 2px; background: var(--panel); }
+.hb:hover .bar b, .hb:focus-visible .bar b, .hb.on .bar b { background: transparent; }
+.avg { position: absolute; top: -1.1rem; bottom: 0; border-left: 1.5px dashed var(--mark); pointer-events: none; }
+.avg span { position: absolute; top: 0; left: 0.3rem; font-size: 0.75rem; font-weight: 600; color: var(--mark); white-space: nowrap; line-height: 1; }
+.hrc .out { grid-template-columns: minmax(0, 1fr); min-height: 3.2rem; }
+.hrc .src { margin: 0.75rem 0 0; font-size: var(--s-xs); color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .hb .bar i { transition: none; } }
+@media (max-width: 560px) {
+  .hrq { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .explorer.hr { padding: 1rem 0.85rem; }
+  .hb { grid-template-columns: 6.25rem minmax(0, 1fr); gap: 0.5rem; }
+}
+
 /* ---------- Skills & certifications ---------- */
 .matrix { width: 100%; border-collapse: collapse; font-size: var(--s-sm); }
 .matrix th, .matrix td { text-align: left; vertical-align: top; padding: 0.9rem 0; border-top: 1px solid var(--rule); }
@@ -682,7 +725,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
           <article class="panel" role="tabpanel" id="p-hr" aria-labelledby="tab-hr">
             <h3>Employee Turnover at PT XYZ, by Performance and Pay Raises</h3>
-            <p class="byline">SQL and Power BI · Dec 2026</p>
+            <p class="byline">SQL, Power BI and Python · Dec 2026</p>
             <p class="credit">Personal project · synthetic HR dataset from NgulikData, used with permission</p>
             <p class="sum">Answered four questions a head of HR would ask, using five tables (500 employees, 1,500 salary records, 600 performance reviews): where turnover is highest, whether leavers were low performers, whether high scores earn bigger raises, and whether payroll fits each department's budget. Cleaned and analysed the data in MySQL, saved one view per question, and built a one-page Power BI dashboard.</p>
             <table class="ledger">
@@ -693,10 +736,23 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
               <tr><th scope="row">Pay rise after a review, score 4 and above vs. below 3</th><td>7.9% vs 8.1%</td></tr>
               </tbody>
             </table>
-            <figure class="shot">
-              <a href="assets/projects/hr-dashboard.webp" target="_blank" rel="noopener"><img src="assets/projects/hr-dashboard.webp" width="1600" height="1120" loading="lazy" alt="Four charts: exit rate by department, budget per employee against average salary, share of low scores among leavers and stayers, and average pay rise by score group"></a>
-              <figcaption>The four dashboard charts, redrawn in Python from the same query results. Labels are in Indonesian. Tap to enlarge.</figcaption>
-            </figure>
+            <div class="explorer hr" id="hrx">
+              <fieldset class="hrq">
+                <legend>Pick a question. Hover over or tap a bar for its figures.</legend>
+                <label><input type="radio" name="hrq" value="a" checked><span class="n">Where do people leave?</span><span class="v">26.7%</span></label>
+                <label><input type="radio" name="hrq" value="b"><span class="n">Were leavers weak performers?</span><span class="v">30.6%</span></label>
+                <label><input type="radio" name="hrq" value="c"><span class="n">Do high scores earn bigger raises?</span><span class="v">7.9%</span></label>
+                <label><input type="radio" name="hrq" value="e"><span class="n">Does pay fit the budget?</span><span class="v">11×</span></label>
+              </fieldset>
+              <div class="hrc">
+                <h4 id="hr-title"></h4>
+                <p class="sub" id="hr-sub"></p>
+                <ul class="key" id="hr-key" hidden><li class="k-hi">Budget per employee</li><li class="k-lo">Average pay</li></ul>
+                <ul class="bars" id="hr-bars" aria-labelledby="hr-title"></ul>
+                <div class="out" aria-live="polite"><p id="hr-note"></p></div>
+                <p class="src">Figures come from the MySQL views behind the dashboard. The pay-rise chart excludes one outlier, a 20.3% pay cut. <a href="assets/projects/hr-dashboard.webp" target="_blank" rel="noopener">Static chart image ↗</a></p>
+              </div>
+            </div>
             <p class="panel-h">What the analysis found</p>
             <ol class="findings">
               <li><span><b>Product teams lose the most people.</b> A quarter of Design, Frontend and Product staff have left, against 18.1% company-wide.</span></li>
@@ -710,6 +766,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
               <div><dt>Limits</dt><dd>Synthetic data, no exit dates, small samples; patterns, not causes</dd></div>
             </dl>
             <ul class="tags"><li>MySQL</li><li>Window functions</li><li>Data cleaning</li><li>Power BI</li><li>HR analytics</li></ul>
+            <ul class="used" aria-label="Tools used"><li><img src="assets/logos/mysql.svg" width="14" height="14" alt="">MySQL</li><li><img src="assets/logos/power-bi.svg" width="14" height="14" alt="">Power BI</li><li><img src="assets/logos/python.svg" width="14" height="14" alt="">Python</li></ul>
             <a class="ghost more" href="https://github.com/arsyadchairahman-project/hr-analytics-ptxyz" target="_blank" rel="noopener">View on GitHub ↗</a>
             <a class="ghost more" href="https://github.com/arsyadchairahman-project/hr-analytics-ptxyz/blob/main/deck/hr_analytics_ptxyz_deck.pdf" target="_blank" rel="noopener">Read the deck ↗</a>
           </article>
@@ -886,6 +943,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
       if (on && focus) t.focus();
     });
+    if (key === 'hr') hrDraw(hrKey || 'a');
   }
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () {
@@ -937,7 +995,74 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   document.querySelectorAll('#explorer input[name="scn"]').forEach(function (r) { r.addEventListener('change', updateExplorer); });
   document.querySelector('#explorer label').classList.add('on');
 
-  openProject('thesis');
+  // ---------- HR turnover explorer (results of the MySQL views) ----------
+  var HR = {
+    a: { title: 'Product teams lose the most people', sub: 'Exit rate by department, % of employees who resigned or were terminated', max: 30, avg: 18.1,
+      rows: [['Design', 26.7, 1], ['Eng. Frontend', 24.3, 1], ['Product', 24.0, 1], ['QA', 22.6], ['Security', 21.6], ['Marketing', 20.0], ['Operations', 20.0],
+        ['IT Infrastructure', 18.5], ['Data & Analytics', 18.4], ['HR', 17.2], ['Customer Success', 16.0], ['Finance', 12.5], ['Eng. Backend', 12.0], ['Sales', 11.9], ['Legal', 10.3]],
+      fmt: function (v) { return v.toFixed(1) + '%'; },
+      note: function (r) { var d = r[1] - 18.1; return '<b>' + r[0] + ': ' + r[1].toFixed(1) + '%</b> exit rate, ' + Math.abs(d).toFixed(1) + ' points ' + (d >= 0 ? 'above' : 'below') + ' the company average of 18.1%.'; },
+      lead: 'Design, Frontend and Product lost <b>23 of their 92 people</b>. Company average: 18.1%.' },
+    b: { title: 'Leavers were not the weak performers', sub: '% of employees whose latest valid performance score is below 3', max: 50, cls: 'cols',
+      rows: [['Stayed', 45.6, 0, 274, 3.24], ['Left', 30.6, 1, 49, 3.44]],
+      fmt: function (v) { return v.toFixed(1) + '%'; },
+      note: function (r) { return '<b>' + r[0] + ' (' + r[3] + ' employees):</b> ' + r[1].toFixed(1) + '% scored below 3; average latest score ' + r[4].toFixed(2) + '.'; },
+      lead: 'A smaller share of leavers scored below 3, and their average score was higher: <b>3.44 vs 3.24</b>.' },
+    c: { title: 'High scores do not earn bigger raises', sub: 'Average base-pay rise in the first year after a review, by score group', max: 10, cls: 'cols',
+      rows: [['Score below 3', 8.11, 0, 26], ['Score 3 to 4', 8.69, 0, 10], ['Score 4 and up', 7.91, 1, 20]],
+      fmt: function (v) { return v.toFixed(2) + '%'; },
+      note: function (r) { return '<b>' + r[0] + ':</b> ' + r[1].toFixed(2) + '% average rise across ' + r[3] + ' reviews.'; },
+      lead: 'The top score group got the <b>smallest</b> average raise. Only 57 reviews could be paired with a raise.' },
+    e: { title: 'Budget figures do not match payroll', sub: 'Budget per employee vs average pay, Rp million per month', max: 35, two: true,
+      rows: [['Data & Analytics', 2.78, 19.87], ['HR', 5.65, 22.63], ['Product', 7.22, 22.10], ['Design', 10.99, 28.99], ['Security', 11.69, 19.90],
+        ['Finance', 13.09, 24.00], ['IT Infrastructure', 17.26, 18.11], ['Customer Success', 17.68, 27.11], ['QA', 18.30, 17.17], ['Sales', 19.66, 20.61],
+        ['Legal', 20.54, 25.75], ['Marketing', 21.62, 17.41], ['Eng. Backend', 24.65, 22.79], ['Eng. Frontend', 24.90, 21.00], ['Operations', 31.78, 18.25]],
+      fmt: function (v) { return v.toFixed(1); },
+      note: function (r) { return '<b>' + r[0] + ':</b> budget Rp' + r[1].toFixed(1) + 'm per employee against average pay of Rp' + r[2].toFixed(1) + 'm, ' + Math.round(r[1] / r[2] * 100) + '% of pay.'; },
+      lead: 'Budget per employee ranges <b>11×</b> across departments, while average pay ranges only 1.7×.' }
+  };
+  var hrBars = document.getElementById('hr-bars'), hrNote = document.getElementById('hr-note');
+  function hrDraw(key) {
+    var q = HR[key], pct = function (v) { return (v / q.max * 100).toFixed(2) + '%'; };
+    document.getElementById('hr-title').textContent = q.title;
+    document.getElementById('hr-sub').textContent = q.sub;
+    document.getElementById('hr-key').hidden = !q.two;
+    hrBars.className = 'bars' + (q.two ? ' two' : '') + (q.cls ? ' ' + q.cls : '');
+    hrBars.innerHTML = q.rows.map(function (r, i) {
+      var bars = q.two
+        ? '<span class="bar hi"><i style="--w:0"></i><b>' + q.fmt(r[1]) + '</b></span><span class="bar"><i style="--w:0"></i><b>' + q.fmt(r[2]) + '</b></span>'
+        : '<span class="bar' + (r[2] ? ' hi' : '') + '"><i style="--w:0"></i><b>' + q.fmt(r[1]) + '</b></span>';
+      return '<li><button type="button" class="hb" data-i="' + i + '"><span class="lab">' + r[0] + '</span><span class="trk">' + bars + '</span></button></li>';
+    }).join('');
+    if (q.avg) {
+      var first = hrBars.querySelector('.trk');
+      var line = document.createElement('span'); line.className = 'avg'; line.setAttribute('aria-hidden', 'true');
+      line.innerHTML = '<span>avg ' + q.avg + '%</span>';
+      hrBars.appendChild(line);
+      var lb = hrBars.getBoundingClientRect(), tb = first.getBoundingClientRect();
+      line.style.left = (tb.left - lb.left + tb.width * q.avg / q.max) + 'px';
+      hrBars.style.marginTop = '1.2rem';
+    } else hrBars.style.marginTop = '';
+    hrNote.innerHTML = q.lead;
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      hrBars.querySelectorAll('.hb').forEach(function (b) {
+        var r = q.rows[+b.dataset.i], is = b.querySelectorAll('i');
+        is[0].style.setProperty('--w', pct(r[1]));
+        if (q.two) is[1].style.setProperty('--w', pct(r[2]));
+      });
+    }); });
+    hrBars.querySelectorAll('.hb').forEach(function (b) {
+      function show() { hrBars.querySelectorAll('.hb.on').forEach(function (o) { o.classList.remove('on'); }); b.classList.add('on'); hrNote.innerHTML = q.note(q.rows[+b.dataset.i]); }
+      b.addEventListener('mouseenter', show); b.addEventListener('focus', show); b.addEventListener('click', show);
+    });
+    hrBars.onmouseleave = function () { if (!hrBars.contains(document.activeElement)) { hrBars.querySelectorAll('.hb.on').forEach(function (o) { o.classList.remove('on'); }); hrNote.innerHTML = q.lead; } };
+  }
+  var hrKey = 'a';
+  document.querySelectorAll('#hrx input[name="hrq"]').forEach(function (r) { r.addEventListener('change', function () { hrKey = r.value; hrDraw(hrKey); }); });
+  var hrResize; window.addEventListener('resize', function () { clearTimeout(hrResize); hrResize = setTimeout(function () { if (!document.getElementById('p-hr').hidden) hrDraw(hrKey); }, 150); });
+
+  if (location.hash === '#hr') { openProject('hr'); document.getElementById('p-hr').scrollIntoView({ block: 'start' }); }
+  else openProject('thesis');
 })();
 </script>
 </body>
