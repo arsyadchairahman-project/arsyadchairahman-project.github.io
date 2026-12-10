@@ -27,12 +27,22 @@
   .fig{display:block;color:var(--ink);flex:none}
   .figrow .fig:not(.mtx){width:clamp(48px,14vw,64px);height:auto}
   .otext .fig{width:56px;height:56px}
+  .otext .fig.cube{width:76px;height:76px}
   .rumus h3{margin:var(--s5) 0 var(--s2)}
   .rumus .f{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.95em;white-space:nowrap}
   .rumus .tbl{overflow-x:auto}
   .rumus .tbl td{vertical-align:top}
   .rumus tr.trap td:last-child{color:var(--bad,#b42318);font-weight:600}
   .rumus .note{color:var(--muted);font-size:.9rem;margin-top:var(--s2)}
+  .bacaan{margin:var(--s3) 0;padding:var(--s3) var(--s4);border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--r2) var(--r2) 0;line-height:1.65;font-size:.975rem}
+  .ngrid{display:grid;grid-template-columns:repeat(3,64px);gap:6px;margin:var(--s3) 0}
+  .ngrid span{display:grid;place-items:center;height:52px;border:1px solid var(--line-strong);border-radius:6px;font:650 1.2rem/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;background:var(--surface)}
+  .ngrid span.q{color:var(--accent)}
+  .fig.inl{display:inline-block;width:30px;height:30px;vertical-align:middle;margin:0 2px}
+  .figrow .fig.net{max-width:100%;height:auto}
+  .u-stage{display:grid;place-items:center;min-height:220px;margin:var(--s3) 0;border:1px solid var(--line);border-radius:var(--r2);background:var(--surface);font:700 clamp(2rem,7vw,3.25rem)/1.1 system-ui,sans-serif;letter-spacing:.01em;transition:none}
+  .u-stage.blink{background:var(--ink)}
+  #uRun[hidden],#uQuiz[hidden],#uIntro[hidden]{display:none}
   .figop{font:700 22px/1 system-ui,sans-serif;color:var(--muted);padding:0 2px}
   .fc{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin:var(--s4) 0}
   .fc[hidden],.fc-run[hidden]{display:none}
@@ -107,7 +117,7 @@
 <div class="wrap">
   <header>
     <h1>Latihan Psikotes</h1>
-    <p class="sub">42 soal tes kemampuan dalam 6 bagian: deret angka dan huruf, hitungan, verbal, logika, pola gambar, dan ketelitian. Setiap paket memakai angka dan kata yang berbeda, dan pembahasan muncul setelah dinilai. Pauli/Kraepelin, hafalan, dan tes kepribadian punya tab sendiri.</p>
+    <p class="sub">54 soal tes kemampuan dalam 8 bagian, urutannya mengikuti format psikotes Asuransi Astra: bacaan (ide pokok), deret dan kotak angka, hitungan dan perbandingan, premis, pola gambar, dan jaring-jaring kubus, lalu verbal dan ketelitian sebagai tambahan. Setiap paket memakai angka dan kata yang berbeda, dan pembahasan muncul setelah dinilai. Pauli/Kraepelin, hafalan, dan tes kepribadian punya tab sendiri.</p>
   </header>
 
   <div class="tabbar" id="tabbar">
@@ -128,7 +138,7 @@
         <div class="seg paket" id="paket" role="group" aria-labelledby="lbl-paket"></div>
         <span class="setup-label" id="lbl-mode">Mode</span>
         <div class="seg" role="group" aria-labelledby="lbl-mode">
-          <button data-mode="ujian" aria-pressed="true">Ujian · 42 menit</button>
+          <button data-mode="ujian" aria-pressed="true">Ujian · 54 menit</button>
           <button data-mode="latihan" aria-pressed="false">Latihan</button>
         </div>
         <span class="setup-label" id="lbl-order">Urutan</span>
@@ -191,7 +201,38 @@
   </section>
 
   <section class="panel" id="p-hafal" role="tabpanel" aria-labelledby="t-hafal" hidden>
-    <h2>Latihan hafalan kata</h2>
+    <h2>Urutan 5 kata (format Astra)</h2>
+    <p>Lima kata muncul <b>satu per satu</b>, dengan layar berkedip di antara kata. Setelah kata kelima, jawab pertanyaan tentang urutannya: kata ke berapa, muncul di urutan mana, atau kata apa yang muncul setelahnya. Bentuk ini mengikuti cerita peserta tes Astra.</p>
+    <div id="uIntro">
+      <div class="setup">
+        <div class="setup-grid">
+          <span class="setup-label" id="lbl-ushow">Per kata</span>
+          <div class="seg" role="group" aria-labelledby="lbl-ushow">
+            <button data-ushow="1500" aria-pressed="true">1,5 detik</button>
+            <button data-ushow="1000" aria-pressed="false">1 detik</button>
+          </div>
+          <span class="setup-label" id="lbl-urounds">Putaran</span>
+          <div class="seg" role="group" aria-labelledby="lbl-urounds">
+            <button data-urounds="10" aria-pressed="true">10</button>
+            <button data-urounds="20" aria-pressed="false">20</button>
+          </div>
+        </div>
+      </div>
+      <div class="fc"><button class="btn" id="uStart" type="button">Mulai</button><span class="note">Kata berganti di setiap putaran.</span></div>
+    </div>
+    <div id="uRun" class="fc-run" hidden>
+      <div class="fc-top"><span class="note">Putaran <b id="uNo">1/10</b></span><button class="linkbtn" id="uStop" type="button">Berhenti</button></div>
+      <div class="u-stage" id="uStage" aria-live="polite"></div>
+    </div>
+    <div id="uQuiz" class="fc-run" hidden>
+      <div class="fc-top"><span class="note">Putaran <b id="uQNo">1/10</b></span><button class="linkbtn" id="uStop2" type="button">Berhenti</button></div>
+      <p class="hq" id="uQ"></p>
+      <div class="hopts" id="uOpts"></div>
+      <span class="note">Keyboard: 1 sampai 5, atau A sampai E</span>
+    </div>
+    <div id="uResult"></div>
+
+    <h2>Hafalan 20 kata per kategori (gaya IST)</h2>
     <p>Hafalkan <b>20 kata dalam 5 kategori</b>. Setelah waktu habis, daftar ditutup dan ada jeda singkat berisi hitungan supaya ingatanmu diuji seperti di tes (biasanya ada subtes lain di antara menghafal dan menjawab). Lalu jawab: kata yang berawalan huruf tertentu termasuk kategori apa. Setiap huruf awal hanya dipakai satu kata.</p>
     <div id="hIntro">
       <div class="setup">
@@ -348,6 +389,8 @@
         <tr><td>Ketelitian (membandingkan kode, menghitung angka)</td><td>Ya, sedikit. Soalnya mudah, yang dinilai cepat dan tidak salah baca.</td></tr>
         <tr><td>Hafalan kata per kategori</td><td>Ya. Tekniknya bisa dilatih dan skornya cepat naik (tab Hafalan).</td></tr>
         <tr><td>Pauli/Kraepelin</td><td>Ya, sedikit. Cukup supaya terbiasa dengan ritmenya.</td></tr>
+        <tr><td>Bacaan: ide pokok dan isi paragraf</td><td>Ya. Ada di tes Astra. Latih membaca kalimat pertama dan terakhir dulu.</td></tr>
+        <tr><td>Jaring-jaring kubus</td><td>Ya. Ada di tes Astra. Hafalkan cara mencari sisi berhadapan, sisanya latihan.</td></tr>
         <tr><td>Pola gambar (CFIT, IST)</td><td>Ya. Bentuk soalnya terbatas, jadi cepat naik setelah kenal polanya.</td></tr>
         <tr><td>Verbal dan logika</td><td>Secukupnya. Kenali bentuk soal dan jebakannya.</td></tr>
         <tr><td>Kepribadian (PAPI, DISC, EPPS)</td><td>Tidak ada jawaban yang perlu dihafal. Latih saja kecepatan memutuskan di tab Pilih cepat.</td></tr>
@@ -360,6 +403,8 @@
       <li><b>Deret huruf:</b> ubah huruf jadi angka (A = 1, E = 5, J = 10, O = 15, T = 20), lalu kerjakan seperti deret angka.</li>
       <li><b>Deret angka:</b> cek berurutan: selisih tetap, perkalian, selisih yang berpola, dua operasi bergantian, lalu dua deret yang disisipkan.</li>
       <li><b>Logika:</b> rumus lengkap ada di tab Rumus premis. Waspadai kata <i>sebagian</i> dan pola "jika P maka Q, ternyata Q". Keduanya biasanya berarti tidak dapat disimpulkan.</li>
+      <li><b>Jaring kubus:</b> dua kotak yang dipisahkan tepat satu kotak dalam garis lurus pasti berhadapan, dan sisi berhadapan tidak pernah terlihat bersamaan. Coret pilihan seperti itu dulu.</li>
+      <li><b>Ide pokok:</b> baca kalimat pertama dan terakhir. Ide pokok dijelaskan oleh semua kalimat lain, bukan rincian di satu kalimat.</li>
       <li><b>Pauli:</b> jaga ritme tetap sama dari awal sampai akhir. Yang dinilai kestabilan, bukan hanya kecepatan.</li>
       <li><b>Kepribadian:</b> pernyataan sering diulang dengan kalimat berbeda untuk mengecek konsistensi.</li>
     </ul>
@@ -384,8 +429,8 @@
   <div class="track" aria-hidden="true"><i id="trackFill"></i></div>
   <div class="in">
     <div class="stat">
-      <span class="count" id="progress">0/42 dijawab</span>
-      <span class="timer" id="timer" title="Timer mulai saat soal pertama dijawab">Sisa 42:00</span>
+      <span class="count" id="progress">0/54 dijawab</span>
+      <span class="timer" id="timer" title="Timer mulai saat soal pertama dijawab">Sisa 54:00</span>
     </div>
     <div class="actions">
       <button class="btn ghost" id="cancel" type="button" hidden>Batalkan</button>
@@ -394,11 +439,12 @@
   </div>
 </div>
 
-<script src="bank.js?v=202612101500"></script>
-<script>window.QUIZ = { bank: window.PsikotesBank, key: 'psikotes', minutes: 42, compactOpts: true };</script>
+<script src="bank.js?v=202612101700"></script>
+<script>window.QUIZ = { bank: window.PsikotesBank, key: 'psikotes', minutes: 54, compactOpts: true };</script>
 <script src="../quiz/app.js?v=202612101200"></script>
 <script src="pauli.js?v=202612101200"></script>
 <script src="pilih.js?v=202612101200"></script>
 <script src="hafalan.js?v=202612101300"></script>
+<script src="urutan.js?v=202612101700"></script>
 </body>
 </html>

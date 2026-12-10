@@ -598,34 +598,271 @@
     } }
   ];
 
-  var SECTIONS = [
-    { no: 1, name: 'Deret angka', range: '' },
-    { no: 2, name: 'Hitungan', range: '' },
-    { no: 3, name: 'Verbal', range: '' },
-    { no: 4, name: 'Logika', range: '' },
-    { no: 5, name: 'Pola gambar', range: '' },
-    { no: 6, name: 'Ketelitian', range: '' }
+  // ---------- Bacaan: ide pokok, kalimat utama, isi paragraf (paragraf ditulis untuk latihan ini) ----------
+  var PARA = [
+    { s: ['Transportasi umum yang terintegrasi dapat mengurangi kemacetan di kota besar.', 'Ketika jadwal bus, kereta, dan angkutan pengumpan saling terhubung, warga tidak perlu membawa kendaraan pribadi untuk perjalanan sehari-hari.', 'Satu kartu pembayaran untuk semua moda juga membuat perpindahan antarmoda lebih cepat.', 'Di beberapa kota, jumlah kendaraan pribadi yang masuk ke pusat kota turun setelah tarif terintegrasi diterapkan.', 'Berkurangnya kendaraan pribadi membuat arus lalu lintas pada jam sibuk lebih lancar.'], m: 0,
+      ide: 'Transportasi umum yang terintegrasi dapat mengurangi kemacetan', no: ['Kartu pembayaran untuk semua moda transportasi', 'Jadwal bus dan kereta di kota besar', 'Jumlah kendaraan pribadi di pusat kota', 'Arus lalu lintas pada jam sibuk'],
+      ya: 'Tarif terintegrasi membuat kendaraan pribadi yang masuk ke pusat kota berkurang di beberapa kota.', tdk: ['Transportasi umum yang terintegrasi membuat kemacetan bertambah.', 'Satu kartu pembayaran hanya berlaku untuk kereta.', 'Warga tetap harus membawa kendaraan pribadi walaupun jadwal sudah terhubung.', 'Arus lalu lintas pada jam sibuk makin padat setelah integrasi.'] },
+    { s: ['Biaya berobat, perbaikan kendaraan, atau kehilangan pekerjaan sering datang tanpa pemberitahuan.', 'Orang yang tidak punya simpanan biasanya terpaksa berutang untuk menutup kebutuhan tersebut.', 'Utang yang diambil dalam keadaan mendesak sering kali berbunga tinggi.', 'Akibatnya, satu kejadian tak terduga bisa mengganggu keuangan selama berbulan-bulan.', 'Oleh karena itu, setiap orang perlu menyiapkan dana darurat sebelum memenuhi kebutuhan lain.'], m: 4,
+      ide: 'Pentingnya menyiapkan dana darurat', no: ['Biaya berobat yang mahal', 'Bunga utang dalam keadaan mendesak', 'Risiko kehilangan pekerjaan', 'Cara memperbaiki kendaraan'],
+      ya: 'Utang yang diambil saat mendesak sering berbunga tinggi.', tdk: ['Kejadian tak terduga biasanya diberitahukan lebih dulu.', 'Utang dalam keadaan mendesak biasanya berbunga rendah.', 'Dana darurat sebaiknya disiapkan paling akhir.', 'Orang tanpa simpanan tidak pernah perlu berutang.'] },
+    { s: ['Kurang tidur menurunkan kemampuan seseorang dalam mengambil keputusan.', 'Setelah terjaga terlalu lama, otak lebih lambat memproses informasi baru.', 'Orang yang kurang tidur juga cenderung lebih mudah terpancing emosi.', 'Pengemudi yang kurang tidur bereaksi lebih lambat terhadap bahaya di jalan.', 'Kondisi ini membuat pilihan yang diambil sering kurang tepat.'], m: 0,
+      ide: 'Kurang tidur menurunkan kemampuan mengambil keputusan', no: ['Cara otak memproses informasi baru', 'Emosi orang yang kurang tidur', 'Waktu reaksi pengemudi di jalan', 'Lama waktu tidur yang ideal'],
+      ya: 'Orang yang kurang tidur lebih mudah terpancing emosi.', tdk: ['Kurang tidur mempercepat otak memproses informasi baru.', 'Pengemudi yang kurang tidur bereaksi lebih cepat terhadap bahaya.', 'Kurang tidur tidak memengaruhi emosi.', 'Keputusan orang yang kurang tidur selalu tepat.'] },
+    { s: ['Warga di sebuah kelurahan mulai memilah sampah plastik dari rumah masing-masing.', 'Sampah yang sudah dipilah ditimbang dan dicatat di bank sampah setiap minggu.', 'Hasil penjualannya masuk ke tabungan warga dan bisa diambil menjelang hari raya.', 'Dalam setahun, sampah dari kelurahan itu yang dibuang ke tempat pembuangan akhir berkurang.', 'Dengan demikian, bank sampah memberi manfaat ekonomi sekaligus mengurangi beban tempat pembuangan akhir.'], m: 4,
+      ide: 'Manfaat bank sampah bagi ekonomi warga dan lingkungan', no: ['Cara memilah sampah plastik di rumah', 'Penimbangan sampah setiap minggu', 'Tabungan warga menjelang hari raya', 'Lokasi tempat pembuangan akhir'],
+      ya: 'Hasil penjualan sampah masuk ke tabungan warga.', tdk: ['Sampah di bank sampah ditimbang setiap hari.', 'Tabungan bank sampah tidak bisa diambil.', 'Sampah yang dibuang ke tempat pembuangan akhir bertambah.', 'Warga memilah sampah di bank sampah, bukan di rumah.'] },
+    { s: ['Pemasaran digital membantu usaha kecil menjangkau pembeli di luar daerahnya.', 'Melalui toko daring, perajin di desa dapat menerima pesanan dari kota lain.', 'Biaya promosi di media sosial juga dapat disesuaikan dengan anggaran usaha.', 'Pemilik usaha bisa melihat produk mana yang paling banyak dicari, lalu menambah stoknya.', 'Karena itu, banyak usaha kecil kini belajar mengelola akun penjualan daring.'], m: 0,
+      ide: 'Pemasaran digital memperluas jangkauan pembeli usaha kecil', no: ['Perajin di desa', 'Biaya promosi di media sosial', 'Stok produk yang paling banyak dicari', 'Cara membuat akun penjualan daring'],
+      ya: 'Biaya promosi di media sosial dapat disesuaikan dengan anggaran.', tdk: ['Perajin di desa hanya bisa menjual di daerahnya sendiri.', 'Biaya promosi di media sosial selalu mahal dan tidak bisa diatur.', 'Pemilik usaha tidak bisa melihat produk yang paling banyak dicari.', 'Usaha kecil mulai meninggalkan penjualan daring.'] },
+    { s: ['Anak yang dibacakan buku sejak kecil lebih cepat mengenal kosakata baru.', 'Kebiasaan bertanya tentang isi cerita melatih anak memahami sebab dan akibat.', 'Waktu membaca bersama juga mempererat hubungan anak dengan orang tua.', 'Anak yang terbiasa membaca pun lebih betah belajar di sekolah.', 'Jadi, membacakan buku kepada anak memberi banyak manfaat bagi perkembangannya.'], m: 4,
+      ide: 'Manfaat membacakan buku kepada anak', no: ['Cara memilih buku cerita anak', 'Hubungan anak dengan orang tua', 'Kosakata baru yang dikenal anak', 'Kegiatan belajar di sekolah'],
+      ya: 'Bertanya tentang isi cerita melatih anak memahami sebab dan akibat.', tdk: ['Membacakan buku membuat anak lebih lambat mengenal kosakata.', 'Membaca bersama membuat hubungan anak dan orang tua renggang.', 'Anak yang terbiasa membaca tidak betah belajar di sekolah.', 'Bertanya tentang isi cerita tidak melatih kemampuan apa pun.'] },
+    { s: ['Hutan mangrove melindungi wilayah pesisir dari abrasi.', 'Akar mangrove yang rapat menahan tanah agar tidak terbawa ombak.', 'Barisan pohon mangrove juga meredam gelombang sebelum mencapai permukiman.', 'Di pantai yang mangrovenya rusak, garis pantai lebih cepat mundur ke daratan.', 'Ombak yang sudah melemah tidak lagi banyak mengikis tanah di belakang hutan mangrove.'], m: 0,
+      ide: 'Hutan mangrove melindungi pesisir dari abrasi', no: ['Akar mangrove yang rapat', 'Gelombang laut di permukiman', 'Garis pantai yang mundur ke daratan', 'Tempat berkembang biak ikan'],
+      ya: 'Akar mangrove menahan tanah agar tidak terbawa ombak.', tdk: ['Hutan mangrove mempercepat abrasi.', 'Garis pantai lebih lambat mundur di pantai yang mangrovenya rusak.', 'Barisan mangrove memperbesar gelombang.', 'Akar mangrove tumbuh jarang sehingga tanah mudah terbawa.'] },
+    { s: ['Karyawan yang bekerja dari rumah tidak perlu menghabiskan waktu berjam-jam di perjalanan.', 'Perusahaan pun dapat menghemat biaya sewa ruang kantor.', 'Di sisi lain, koordinasi tim menjadi lebih sulit karena anggotanya tidak bertemu langsung.', 'Sebagian karyawan juga kesulitan memisahkan jam kerja dan waktu pribadi.', 'Dengan kata lain, kerja jarak jauh memiliki kelebihan dan kekurangan bagi karyawan maupun perusahaan.'], m: 4,
+      ide: 'Kelebihan dan kekurangan kerja jarak jauh', no: ['Waktu perjalanan karyawan ke kantor', 'Biaya sewa ruang kantor', 'Koordinasi tim yang sulit', 'Jam kerja karyawan'],
+      ya: 'Kerja dari rumah dapat menghemat biaya sewa kantor.', tdk: ['Koordinasi tim lebih mudah saat bekerja dari rumah.', 'Karyawan yang bekerja dari rumah tetap lama di perjalanan.', 'Semua karyawan mudah memisahkan jam kerja dan waktu pribadi.', 'Kerja jarak jauh tidak punya kekurangan.'] },
+    { s: ['Berjalan kaki 30 menit setiap hari bermanfaat bagi kesehatan jantung.', 'Aktivitas ini melatih jantung memompa darah dengan lebih efisien.', 'Jalan kaki secara rutin juga membantu menjaga tekanan darah tetap stabil.', 'Kegiatan ini tidak membutuhkan alat khusus sehingga mudah dilakukan siapa saja.', 'Agar manfaatnya terasa, jalan kaki perlu dilakukan secara konsisten.'], m: 0,
+      ide: 'Manfaat jalan kaki setiap hari bagi kesehatan jantung', no: ['Alat olahraga yang dibutuhkan', 'Tekanan darah yang stabil', 'Cara jantung memompa darah', 'Waktu terbaik untuk berjalan kaki'],
+      ya: 'Jalan kaki tidak membutuhkan alat khusus.', tdk: ['Jalan kaki membutuhkan alat khusus.', 'Jalan kaki membuat tekanan darah naik turun.', 'Jalan kaki cukup dilakukan sesekali agar manfaatnya terasa.', 'Jalan kaki membuat jantung memompa darah kurang efisien.'] },
+    { s: ['Banyak keluarga baru menyadari pentingnya perlindungan setelah salah satu anggotanya jatuh sakit.', 'Biaya rawat inap beberapa hari dapat menghabiskan tabungan yang dikumpulkan bertahun-tahun.', 'Asuransi kesehatan membagi risiko biaya tersebut ke banyak peserta.', 'Dengan membayar premi rutin, keluarga tidak perlu menanggung seluruh biaya sendiri.', 'Maka, memiliki asuransi kesehatan sebelum sakit merupakan langkah perencanaan keuangan yang penting.'], m: 4,
+      ide: 'Pentingnya memiliki asuransi kesehatan sebelum sakit', no: ['Biaya rawat inap di rumah sakit', 'Pembayaran premi secara rutin', 'Tabungan keluarga', 'Anggota keluarga yang jatuh sakit'],
+      ya: 'Asuransi kesehatan membagi risiko biaya ke banyak peserta.', tdk: ['Biaya rawat inap beberapa hari selalu murah.', 'Dengan asuransi, keluarga menanggung seluruh biaya sendiri.', 'Premi asuransi hanya dibayar setelah sakit.', 'Asuransi kesehatan tidak berhubungan dengan perencanaan keuangan.'] },
+    { s: ['Harga sayur di pasar sering naik ketika musim hujan panjang.', 'Hujan yang terus-menerus membuat sebagian tanaman membusuk sebelum dipanen.', 'Jalan menuju sentra pertanian juga lebih sering rusak sehingga pengiriman terlambat.', 'Pasokan yang berkurang sementara permintaan tetap membuat pedagang menaikkan harga.', 'Konsumen biasanya mengurangi pembelian atau beralih ke sayur yang lebih murah.'], m: 0,
+      ide: 'Harga sayur naik saat musim hujan panjang', no: ['Tanaman yang membusuk sebelum dipanen', 'Jalan menuju sentra pertanian', 'Kebiasaan belanja konsumen', 'Jenis sayur yang murah'],
+      ya: 'Pengiriman sayur bisa terlambat karena jalan rusak.', tdk: ['Harga sayur selalu turun saat musim hujan.', 'Hujan terus-menerus membuat panen lebih banyak.', 'Pedagang menurunkan harga saat pasokan berkurang.', 'Konsumen membeli lebih banyak sayur saat harganya naik.'] },
+    { s: ['Seorang pegawai baru mencatat setiap tugas yang diberikan atasannya di buku kecil.', 'Setiap pagi ia menyusun urutan pekerjaan berdasarkan tenggat waktunya.', 'Pekerjaan yang belum selesai ia pindahkan ke daftar hari berikutnya.', 'Dalam tiga bulan, ia hampir tidak pernah terlambat menyerahkan laporan.', 'Kebiasaan mencatat dan menyusun prioritas terbukti membantunya bekerja lebih tertib.'], m: 4,
+      ide: 'Mencatat dan menyusun prioritas membuat kerja lebih tertib', no: ['Buku kecil milik pegawai baru', 'Tenggat waktu laporan', 'Tugas dari atasan', 'Daftar pekerjaan hari berikutnya'],
+      ya: 'Pekerjaan yang belum selesai dipindahkan ke daftar hari berikutnya.', tdk: ['Pegawai itu menyusun urutan pekerjaan setiap malam.', 'Pegawai itu sering terlambat menyerahkan laporan.', 'Pekerjaan yang belum selesai langsung dihapus dari daftar.', 'Pegawai itu tidak pernah mencatat tugasnya.'] }
   ];
+  var KE = ['pertama', 'kedua', 'ketiga', 'keempat', 'kelima'];
+  function paraHtml(p) { return '<blockquote class="bacaan">' + p.s.map(function (x, i) { return '<span>' + x + '</span>'; }).join(' ') + '</blockquote>'; }
+  var CUR = { para: [0, 1, 2, 3, 4] };
+  function bacaan(slot, kind) {
+    return function (r) {
+      var p = PARA[CUR.para[slot]], jenis = p.m === 0 ? 'deduktif (kalimat utama di awal)' : 'induktif (kalimat utama di akhir)';
+      if (kind === 'ide') return { q: 'Bacalah paragraf berikut.' + paraHtml(p) + 'Ide pokok paragraf tersebut adalah …', correct: p.ide, wrong: p.no.slice(),
+        sol: 'Kalimat utamanya kalimat ' + KE[p.m] + ': "' + p.s[p.m] + '" Paragraf ini ' + jenis + '. Kalimat lain hanya penjelas, jadi pilihan yang membahas satu rincian saja bukan ide pokok.',
+        fast: 'Cek kalimat pertama dan terakhir. Ide pokok adalah yang dijelaskan oleh semua kalimat lain, bukan hal yang hanya muncul di satu kalimat.' };
+      if (kind === 'utama') return { q: 'Bacalah paragraf berikut.' + paraHtml(p) + 'Kalimat utama paragraf tersebut adalah kalimat …', correct: cap(KE[p.m]), wrong: KE.filter(function (x, i) { return i !== p.m; }).map(cap),
+        sol: 'Kalimat ' + KE[p.m] + ' merangkum isi paragraf; kalimat lain memberi alasan, contoh, atau rincian. Paragraf ini ' + jenis + '.',
+        fast: 'Kata seperti <i>jadi, oleh karena itu, dengan demikian, maka</i> di kalimat terakhir biasanya menandai kalimat utama di akhir (induktif).' };
+      return { q: 'Bacalah paragraf berikut.' + paraHtml(p) + 'Pernyataan yang <b>sesuai</b> dengan isi paragraf adalah …', correct: p.ya, wrong: p.tdk.slice(),
+        sol: 'Yang tertulis di paragraf: "' + p.ya.replace(/\.$/, '') + '". Pilihan lain membalik atau melebihkan isi paragraf.',
+        fast: 'Cari kata kunci pilihan di paragraf, lalu cek apakah maknanya sama atau dibalik (naik/turun, selalu/kadang, cepat/lambat).' };
+    };
+  }
+
+  // ---------- Kotak angka 3×3 ----------
+  function ngrid(cells) {
+    return '<div class="ngrid">' + cells.map(function (c) { return '<span' + (c === null ? ' class="q">?' : '>' + c) + '</span>'; }).join('') + '</div>';
+  }
+  function numWrong(c, extra) {
+    var seen = {}, out = []; seen[c] = 1;
+    extra.concat([c + 1, c - 1, c + 2, c - 2, c + 10, c - 10, c + 3]).forEach(function (x) { if (out.length < 4 && x > 0 && !seen[x]) { seen[x] = 1; out.push(String(x)); } });
+    return out;
+  }
+  var KOTAK = [
+    function (r) { // c = a + b
+      var g = []; for (var i = 0; i < 3; i++) { var a = r.int(3, 25), b = r.int(3, 25); g.push(a, b, a + b); }
+      var miss = r.pick([7, 8]), ans = g[miss], cells = g.slice(); cells[miss] = null;
+      return { cells: cells, ans: ans, extra: [miss === 8 ? g[6] * g[7] : g[8] - g[6] + 2, miss === 8 ? g[6] + g[7] + 1 : g[6]],
+        sol: 'Di setiap baris, <b>angka ketiga = angka pertama + angka kedua</b>. Baris ketiga: ' + (miss === 8 ? g[6] + ' + ' + g[7] + ' = ' + ans : g[8] + ' − ' + g[6] + ' = ' + ans) + '.' };
+    },
+    function (r) { // c = a × b − k
+      var k = r.int(1, 5), g = []; for (var i = 0; i < 3; i++) { var a = r.int(2, 9), b = r.int(2, 9); g.push(a, b, a * b - k); }
+      var ans = g[8], cells = g.slice(); cells[8] = null;
+      return { cells: cells, ans: ans, extra: [g[6] * g[7], g[6] + g[7], g[6] * g[7] + k],
+        sol: 'Di setiap baris, <b>angka ketiga = angka pertama × angka kedua − ' + k + '</b>. Baris ketiga: ' + g[6] + ' × ' + g[7] + ' − ' + k + ' = ' + ans + '.' };
+    },
+    function (r) { // jumlah tiap baris sama
+      var S = r.int(20, 45), g = [];
+      for (var i = 0; i < 3; i++) { var a = r.int(3, S - 10), b = r.int(2, S - a - 2); g.push(a, b, S - a - b); }
+      var miss = r.pick([6, 7, 8]), ans = g[miss], cells = g.slice(); cells[miss] = null;
+      return { cells: cells, ans: ans, extra: [ans + 5, ans - 5],
+        sol: 'Jumlah setiap baris sama, yaitu <b>' + S + '</b>. Angka yang hilang = ' + S + ' − jumlah dua angka lain di baris ketiga = ' + ans + '.' };
+    },
+    function (r) { // baris ketiga = baris 1 + baris 2 per kolom
+      var g = []; for (var i = 0; i < 6; i++) g.push(r.int(2, 30));
+      for (i = 0; i < 3; i++) g.push(g[i] + g[i + 3]);
+      var miss = r.pick([6, 7, 8]), ans = g[miss], cells = g.slice(); cells[miss] = null;
+      return { cells: cells, ans: ans, extra: [g[miss - 6] * 2, Math.abs(g[miss - 6] - g[miss - 3]) || ans + 4],
+        sol: 'Aturannya per <b>kolom</b>: angka bawah = angka atas + angka tengah. Kolom ' + (miss - 5) + ': ' + g[miss - 6] + ' + ' + g[miss - 3] + ' = ' + ans + '.',
+        fast: 'Kalau aturan baris tidak ketemu dalam 20 detik, cek kolom.' };
+    },
+    function (r) { // c = (a + b) × 2  atau  c = a × 2 + b
+      var t = r.pick([0, 1]), g = []; for (var i = 0; i < 3; i++) { var a = r.int(2, 15), b = r.int(2, 15); g.push(a, b, t ? (a + b) * 2 : a * 2 + b); }
+      var ans = g[8], cells = g.slice(); cells[8] = null;
+      return { cells: cells, ans: ans, extra: [t ? g[6] * 2 + g[7] : (g[6] + g[7]) * 2, g[6] + g[7], g[6] * g[7]],
+        sol: 'Di setiap baris, <b>angka ketiga = ' + (t ? '(pertama + kedua) × 2' : 'pertama × 2 + kedua') + '</b>. Baris ketiga: ' + (t ? '(' + g[6] + ' + ' + g[7] + ') × 2' : g[6] + ' × 2 + ' + g[7]) + ' = ' + ans + '.' };
+    }
+  ];
+  function kotak(r) {
+    var k = r.pick(KOTAK)(r);
+    return { q: 'Angka berapa yang tepat untuk mengisi tanda tanya?' + ngrid(k.cells), correct: String(k.ans), wrong: numWrong(k.ans, k.extra), sol: k.sol,
+      fast: k.fast || 'Coba berurutan di baris pertama: tambah, kali, kali lalu dikurangi, jumlah baris sama. Cocokkan dengan baris kedua sebelum dipakai di baris ketiga.' };
+  }
+
+  // ---------- Jaring-jaring kubus ----------
+  var ROLL = { E: ['E', 'U', 'W', 'D'], W: ['W', 'U', 'E', 'D'], N: ['N', 'U', 'S', 'D'], S: ['S', 'U', 'N', 'D'] };
+  var DIRS = { E: [1, 0], W: [-1, 0], N: [0, -1], S: [0, 1] };
+  // lipat jaring: kembalikan faceId per sel, atau null jika tidak membentuk kubus
+  function fold(cells) {
+    var key = function (c) { return c[0] + ',' + c[1]; }, idx = {}, out = [], used = {};
+    cells.forEach(function (c, i) { idx[key(c)] = i; });
+    var st = { D: 'D', U: 'U', N: 'N', S: 'S', E: 'E', W: 'W' }, stack = [[0, st]], seen = {}; seen[0] = 1;
+    while (stack.length) {
+      var it = stack.pop(), i = it[0], s = it[1];
+      if (used[s.D]) return null; used[s.D] = 1; out[i] = s.D;
+      for (var d in DIRS) {
+        var nk = (cells[i][0] + DIRS[d][0]) + ',' + (cells[i][1] + DIRS[d][1]), j = idx[nk];
+        if (j === undefined || seen[j]) continue; seen[j] = 1;
+        var R = ROLL[d], ns = {}; for (var k in s) ns[k] = s[k];
+        // gulir ke arah d: bawah baru = sisi arah d, sisi d = atas, atas = sisi berlawanan, sisi berlawanan = bawah
+        ns.D = s[R[0]]; ns[R[0]] = s.U; ns.U = s[R[2]]; ns[R[2]] = s.D;
+        stack.push([j, ns]);
+      }
+    }
+    return out.length === 6 && Object.keys(used).length === 6 ? out : null;
+  }
+  // normal dunia tiap faceId (hasil guling dicerminkan agar sama dengan melipat kertas bergambar di luar)
+  var NORM = { D: [0, 0, 1], U: [0, 0, -1], E: [1, 0, 0], W: [-1, 0, 0], N: [0, 1, 0], S: [0, -1, 0] };
+  function grow(r) {
+    var cells = [[0, 0]], has = { '0,0': 1 };
+    while (cells.length < 6) {
+      var c = r.pick(cells), d = DIRS[r.pick(['E', 'W', 'N', 'S'])], n = [c[0] + d[0], c[1] + d[1]];
+      if (!has[n[0] + ',' + n[1]]) { has[n[0] + ',' + n[1]] = 1; cells.push(n); }
+    }
+    var mx = Math.min.apply(null, cells.map(function (c) { return c[0]; })), my = Math.min.apply(null, cells.map(function (c) { return c[1]; }));
+    return cells.map(function (c) { return [c[0] - mx, c[1] - my]; });
+  }
+  function shapeKey(cells) { return cells.map(function (c) { return c[0] + ',' + c[1]; }).sort().join(';'); }
+  function validNet(r) { for (var t = 0; t < 500; t++) { var c = grow(r); if (fold(c)) return c; } }
+  var SYMNAME = ['kosong', 'titik', 'hitam', 'lingkaran', 'silang', 'tambah'];
+  function sym(k) {
+    var L = function (a, b, c, d) { return '<line x1="' + a + '" y1="' + b + '" x2="' + c + '" y2="' + d + '" stroke="currentColor" stroke-width="2.4" vector-effect="non-scaling-stroke"/>'; };
+    return ['', '<circle cx=".5" cy=".5" r=".15" fill="currentColor"/>', '<rect x=".2" y=".2" width=".6" height=".6" fill="currentColor"/>',
+      '<circle cx=".5" cy=".5" r=".28" fill="none" stroke="currentColor" stroke-width="2.4" vector-effect="non-scaling-stroke"/>',
+      L(.24, .24, .76, .76) + L(.76, .24, .24, .76), L(.5, .2, .5, .8) + L(.2, .5, .8, .5)][k];
+  }
+  function face(m, k) { return '<g transform="matrix(' + m.join(' ') + ')"><path d="M0 0H1V1H0Z" fill="var(--surface,#fff)" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>' + sym(k) + '</g>'; }
+  function netSvg(cells, labels, sz) {
+    sz = sz || 36;
+    var w = Math.max.apply(null, cells.map(function (c) { return c[0]; })) + 1, h = Math.max.apply(null, cells.map(function (c) { return c[1]; })) + 1, g = '';
+    cells.forEach(function (c, i) { g += labels ? face([sz, 0, 0, sz, c[0] * sz + 2, c[1] * sz + 2], labels[i]) : '<rect x="' + (c[0] * sz + 2) + '" y="' + (c[1] * sz + 2) + '" width="' + sz + '" height="' + sz + '" fill="none" stroke="currentColor" stroke-width="2"/>'; });
+    var W = w * sz + 4, H = h * sz + 4;
+    return '<svg class="fig mtx net" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" aria-hidden="true" focusable="false">' + g + '</svg>';
+  }
+  function cubeSvg(t, rt, lf) {
+    return box(face([22.5, 13, -22.5, 13, 32, 8], t) + face([22.5, 13, 0, 26, 9.5, 21], lf) + face([22.5, -13, 0, 26, 32, 34], rt)).replace('class="fig"', 'class="fig cube"');
+  }
+  function faceSvg(k) { return box(face([36, 0, 0, 36, 14, 14], k)); }
+  function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+  function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+  // semua tampilan sudut kubus yang mungkin: [atas, kanan, kiri] berupa label
+  function views(byNormal) {
+    var out = [];
+    [-1, 1].forEach(function (sx) { [-1, 1].forEach(function (sy) { [-1, 1].forEach(function (sz) {
+      var n = [[sx, 0, 0], [0, sy, 0], [0, 0, sz]], v = [sx, sy, sz];
+      for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) if (i !== j && dot(cross(n[i], n[j]), v) < 0) {
+        var k = 3 - i - j; out.push([byNormal(n[i]), byNormal(n[j]), byNormal(n[k])]);
+      }
+    }); }); });
+    return out;
+  }
+  function makeCube(r) {
+    var cells = validNet(r), ids = fold(cells), labels = shuffle([0, 1, 2, 3, 4, 5], r), lab = {}, opp = {};
+    ids.forEach(function (id, i) { lab[id] = labels[i]; });
+    var byNormal = function (n) { for (var id in NORM) if (NORM[id][0] === n[0] && NORM[id][1] === n[1] && NORM[id][2] === n[2]) return lab[id]; };
+    for (var id in NORM) opp[lab[id]] = byNormal(NORM[id].map(function (x) { return -x; }));
+    var vs = views(byNormal), vk = {}; vs.forEach(function (v) { vk[v.join()] = 1; });
+    return { cells: cells, labels: labels, opp: opp, views: vs, ok: function (v) { return !!vk[v.join()]; } };
+  }
+  function badViews(cb, r, n, first) {
+    var out = [], seen = {}; if (first) { out.push(first); seen[first.join()] = 1; }
+    for (var t = 0; t < 400 && out.length < n; t++) {
+      var v = shuffle([0, 1, 2, 3, 4, 5], r).slice(0, 3);
+      if (r() < 0.5) v[2] = cb.opp[v[0]];
+      if (v[2] === v[0] || v[2] === v[1] || cb.ok(v) || seen[v.join()]) continue;
+      seen[v.join()] = 1; out.push(v);
+    }
+    return out;
+  }
+  var KUBUS = [
+    { id: 'kubus1', topic: 'Sisi kubus yang berhadapan', gen: function (r) {
+      var cb = makeCube(r), x = r.int(0, 5), o = cb.opp[x];
+      return { q: 'Jaring-jaring di bawah dirakit menjadi kubus dengan gambar di sisi luar. Sisi yang <b>berhadapan</b> dengan sisi ' + faceSvg(x).replace('class="fig"', 'class="fig inl"') + ' adalah …<div class="figrow">' + netSvg(cb.cells, cb.labels) + '</div>',
+        correct: faceSvg(o), wrong: [0, 1, 2, 3, 4, 5].filter(function (k) { return k !== x && k !== o; }).map(faceSvg),
+        sol: 'Sisi ' + SYMNAME[x] + ' berhadapan dengan sisi <b>' + SYMNAME[o] + '</b>. Dua kotak yang dipisahkan tepat satu kotak dalam satu garis lurus selalu berhadapan.',
+        fast: 'Cari pasangan "selang satu" dalam baris atau kolom yang lurus. Untuk jaring yang berbelok, bayangkan satu lipatan saja, mulai dari kotak tengah.' };
+    } },
+    { id: 'kubus2', topic: 'Kubus dari jaring-jaring', gen: function (r) {
+      var cb = makeCube(r), v = r.pick(cb.views), bad = badViews(cb, r, 4, [v[0], v[2], v[1]]);
+      return { q: 'Kubus mana yang dapat dibentuk dari jaring-jaring ini? (gambar di sisi luar)<div class="figrow">' + netSvg(cb.cells, cb.labels) + '</div>',
+        correct: cubeSvg(v[0], v[1], v[2]), wrong: bad.map(function (b) { return cubeSvg(b[0], b[1], b[2]); }),
+        sol: 'Cek dua hal: (1) dua sisi yang berhadapan di jaring tidak boleh terlihat bersamaan, (2) urutan tiga sisi di sudut harus sama dengan di jaring. Pilihan dengan tiga sisi yang sama tetapi urutannya terbalik adalah bayangan cermin, jadi tidak mungkin.',
+        fast: 'Coret dulu pilihan yang menampilkan pasangan sisi berhadapan. Sisanya cek arah putar: dari sisi atas, sisi mana yang ada di kanannya.' };
+    } },
+    { id: 'kubus3', topic: 'Jaring-jaring kubus yang benar', gen: function (r) {
+      var good = validNet(r), seen = {}, bad = []; seen[shapeKey(good)] = 1;
+      for (var t = 0; t < 2000 && bad.length < 4; t++) {
+        var c = grow(r), k = shapeKey(c), w = Math.max.apply(null, c.map(function (x) { return x[0]; })), h = Math.max.apply(null, c.map(function (x) { return x[1]; }));
+        if (seen[k] || fold(c) || w > 3 || h > 3) continue; seen[k] = 1; bad.push(c);
+      }
+      return { q: 'Jaring-jaring mana yang dapat dilipat menjadi <b>kubus</b>?', correct: netSvg(good, null, 13), wrong: bad.map(function (c) { return netSvg(c, null, 13); }),
+        sol: 'Jaring kubus tidak boleh punya blok 2×2, tidak boleh lebih dari 4 kotak dalam satu garis, dan tidak boleh ada dua kotak yang akan menutup sisi yang sama saat dilipat.',
+        fast: 'Coret jaring yang punya blok 2×2 atau 5 kotak berjajar. Untuk sisanya, lipat dari kotak paling tengah dan cek apakah ada sisi yang bertumpuk.' };
+    } },
+    { id: 'kubus4', topic: 'Kubus yang tidak mungkin', gen: function (r) {
+      var cb = makeCube(r), vs = shuffle(cb.views, r), good = [], seen = {};
+      for (var i = 0; i < vs.length && good.length < 4; i++) { var key = vs[i].slice().sort().join(); if (!seen[key]) { seen[key] = 1; good.push(vs[i]); } }
+      var v = good[0], bad = badViews(cb, r, 1, r() < 0.5 ? [v[0], v[2], v[1]] : null)[0];
+      return { q: 'Jaring-jaring ini dirakit menjadi kubus (gambar di sisi luar). Kubus mana yang <b>tidak mungkin</b> terbentuk?<div class="figrow">' + netSvg(cb.cells, cb.labels) + '</div>',
+        correct: cubeSvg(bad[0], bad[1], bad[2]), wrong: good.map(function (g) { return cubeSvg(g[0], g[1], g[2]); }),
+        sol: 'Pilihan yang benar memperlihatkan ' + (cb.opp[bad[0]] === bad[2] || cb.opp[bad[1]] === bad[2] || cb.opp[bad[0]] === bad[1] ? 'dua sisi yang <b>berhadapan</b> sekaligus, padahal sisi berhadapan tidak pernah terlihat bersamaan.' : 'tiga sisi dengan urutan <b>terbalik</b> (bayangan cermin) dibandingkan urutan di jaring.'),
+        fast: 'Cari dulu pasangan sisi berhadapan di jaring dan hafalkan ketiga pasangannya sebelum melihat pilihan.' };
+    } }
+  ];
+
+  var SECTIONS = [
+    { no: 1, name: 'Bacaan (ide pokok)', range: '' },
+    { no: 2, name: 'Deret dan kotak angka', range: '' },
+    { no: 3, name: 'Hitungan dan perbandingan', range: '' },
+    { no: 4, name: 'Premis (logika)', range: '' },
+    { no: 5, name: 'Pola gambar', range: '' },
+    { no: 6, name: 'Jaring-jaring kubus', range: '' },
+    { no: 7, name: 'Verbal', range: '' },
+    { no: 8, name: 'Ketelitian', range: '' }
+  ];
+  // urutan bagian mengikuti format psikotes Asuransi Astra yang diceritakan peserta
   var T = [];
-  D.forEach(function (t) { T.push({ id: t.id, sec: 1, topic: t.topic, gen: t.gen }); });
-  H.forEach(function (t) { T.push({ id: t.id, sec: 2, topic: t.topic, gen: t.gen }); });
-  T.push({ id: 'sin1', sec: 3, topic: 'Sinonim', gen: verbal(SIN, 0, 'sin') });
-  T.push({ id: 'sin2', sec: 3, topic: 'Sinonim', gen: verbal(SIN, 1, 'sin') });
-  T.push({ id: 'ant1', sec: 3, topic: 'Antonim', gen: verbal(ANT, 0, 'ant') });
-  T.push({ id: 'ant2', sec: 3, topic: 'Antonim', gen: verbal(ANT, 1, 'ant') });
-  T.push({ id: 'ana1', sec: 3, topic: 'Analogi', gen: verbal(ANA, 0, 'ana') });
-  T.push({ id: 'ana2', sec: 3, topic: 'Analogi', gen: verbal(ANA, 1, 'ana') });
-  T.push({ id: 'kel1', sec: 3, topic: 'Kata yang tidak sekelompok', gen: kelompok(0) });
-  T.push({ id: 'kel2', sec: 3, topic: 'Kata yang tidak sekelompok', gen: kelompok(1) });
+  [['ide', 'Ide pokok'], ['utama', 'Kalimat utama'], ['sesuai', 'Isi paragraf'], ['ide', 'Ide pokok'], ['sesuai', 'Isi paragraf']].forEach(function (b, k) {
+    T.push({ id: 'baca' + (k + 1), sec: 1, topic: b[1], gen: bacaan(k, b[0]) });
+  });
+  D.forEach(function (t) { T.push({ id: t.id, sec: 2, topic: t.topic, gen: t.gen }); });
+  for (var kk = 1; kk <= 3; kk++) T.push({ id: 'kotak' + kk, sec: 2, topic: 'Kotak angka 3×3', gen: kotak });
+  H.forEach(function (t) { T.push({ id: t.id, sec: 3, topic: t.topic, gen: t.gen }); });
   LG.forEach(function (t) { T.push({ id: t.id, sec: 4, topic: t.topic, gen: t.gen }); });
   var GPOOL = G.concat(G2), GSLOTS = 8;
   for (var gs = 0; gs < GSLOTS; gs++) T.push({ id: 'gbr' + (gs + 1), sec: 5, topic: 'Pola gambar', slot: gs });
-  K.forEach(function (t) { T.push({ id: t.id, sec: 6, topic: t.topic, gen: t.gen }); });
+  KUBUS.forEach(function (t) { T.push({ id: t.id, sec: 6, topic: t.topic, gen: t.gen }); });
+  T.push({ id: 'sin1', sec: 7, topic: 'Sinonim', gen: verbal(SIN, 0, 'sin') });
+  T.push({ id: 'sin2', sec: 7, topic: 'Sinonim', gen: verbal(SIN, 1, 'sin') });
+  T.push({ id: 'ant1', sec: 7, topic: 'Antonim', gen: verbal(ANT, 0, 'ant') });
+  T.push({ id: 'ant2', sec: 7, topic: 'Antonim', gen: verbal(ANT, 1, 'ant') });
+  T.push({ id: 'ana1', sec: 7, topic: 'Analogi', gen: verbal(ANA, 0, 'ana') });
+  T.push({ id: 'ana2', sec: 7, topic: 'Analogi', gen: verbal(ANA, 1, 'ana') });
+  T.push({ id: 'kel1', sec: 7, topic: 'Kata yang tidak sekelompok', gen: kelompok(0) });
+  T.push({ id: 'kel2', sec: 7, topic: 'Kata yang tidak sekelompok', gen: kelompok(1) });
+  K.forEach(function (t) { T.push({ id: t.id, sec: 8, topic: t.topic, gen: t.gen }); });
 
   var LETTERS = ['a', 'b', 'c', 'd', 'e'];
   function buildPaper(seed) {
     // pola gambar: 8 jenis diambil acak (tanpa pengulangan) dari 11 jenis, berbeda per paket
     var pick = shuffle(GPOOL, makeR((seed * 4241 + 17) >>> 0));
+    CUR.para = shuffle(PARA.map(function (x, i) { return i; }), makeR((seed * 6007 + 3) >>> 0)).slice(0, 5);
     return T.map(function (tp, i) {
       if (tp.slot !== undefined) tp = { id: pick[tp.slot].id, sec: 5, topic: pick[tp.slot].topic, gen: pick[tp.slot].gen };
       var r = makeR((seed * 7919 + i * 104729) >>> 0), g = tp.gen(r);
