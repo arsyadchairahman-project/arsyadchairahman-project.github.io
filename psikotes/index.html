@@ -74,19 +74,40 @@
     .psy .grid-nav a{height:32px}
     .psy .bar .in{max-width:1160px}
   }
+  /* hafalan */
+  #hIntro .setup{margin-bottom:0}
+  .mem{display:grid;gap:var(--s4);margin:var(--s4) 0}
+  .mem-top{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);flex-wrap:wrap;font-size:.9375rem;color:var(--muted)}
+  .mem-top b{color:var(--ink);font-variant-numeric:tabular-nums;font-size:1.25rem}
+  .mem-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+  @media (min-width:700px){.mem-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.mem-cat{padding:var(--s3) var(--s4)}}
+  .mem-cat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s4)}
+  .mem-cat h3{margin:0 0 var(--s2);font-size:.8125rem;font-weight:650;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .mem-cat ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .mem-cat li{font-size:1.125rem;font-weight:600}
+  .mem-cat li::first-letter{color:var(--accent);font-weight:800}
+  #hPause{margin:var(--s4) 0}
+  #hPause[hidden],.mem[hidden]{display:none}
+  .hq{font-size:1.25rem;margin:var(--s2) 0}
+  .hopts{display:grid;gap:var(--s2)}
+  .hopts .fc-opt{min-height:56px}
+  #hResult tr.miss td{color:var(--bad)}
+  #hResult .tbl{margin-bottom:var(--s4)}
+  #p-hafal > h2:not(:first-child){margin-top:var(--s6)}
 </style>
 </head>
 <body class="psy">
 <div class="wrap">
   <header>
     <h1>Latihan Psikotes</h1>
-    <p class="sub">40 soal tes kemampuan dalam 6 bagian: deret angka dan huruf, hitungan, verbal, logika, pola gambar, dan ketelitian. Setiap paket memakai angka dan kata yang berbeda, dan pembahasan muncul setelah dinilai. Pauli/Kraepelin dan tes kepribadian punya tab sendiri.</p>
+    <p class="sub">40 soal tes kemampuan dalam 6 bagian: deret angka dan huruf, hitungan, verbal, logika, pola gambar, dan ketelitian. Setiap paket memakai angka dan kata yang berbeda, dan pembahasan muncul setelah dinilai. Pauli/Kraepelin, hafalan, dan tes kepribadian punya tab sendiri.</p>
   </header>
 
   <div class="tabbar" id="tabbar">
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="t-quiz" aria-controls="p-quiz" aria-selected="true"><span class="long">Kerjakan soal</span><span class="short">Soal</span><span class="tab-ctx" id="tabCtx" hidden></span></button>
     <button class="tab" role="tab" id="t-pauli" aria-controls="p-pauli" aria-selected="false"><span class="long">Latihan Pauli</span><span class="short">Pauli</span></button>
+    <button class="tab" role="tab" id="t-hafal" aria-controls="p-hafal" aria-selected="false"><span class="long">Hafalan</span><span class="short">Hafal</span></button>
     <button class="tab" role="tab" id="t-pilih" aria-controls="p-pilih" aria-selected="false"><span class="long">Pilih cepat</span><span class="short">Pilih</span></button>
     <button class="tab" role="tab" id="t-tips" aria-controls="p-tips" aria-selected="false">Tips</button>
   </div>
@@ -161,6 +182,53 @@
     <div class="callout"><p><b>Tidak ada kunci jawaban.</b> Pernyataan di sini dibuat untuk latihan, bukan butir tes PAPI, EPPS, atau DISC asli. Di tes sungguhan, jawab dengan sudut pandang yang sama: dirimu saat bekerja, dalam kondisi normal.</p></div>
   </section>
 
+  <section class="panel" id="p-hafal" role="tabpanel" aria-labelledby="t-hafal" hidden>
+    <h2>Latihan hafalan kata</h2>
+    <p>Hafalkan <b>20 kata dalam 5 kategori</b>. Setelah waktu habis, daftar ditutup dan ada jeda singkat berisi hitungan supaya ingatanmu diuji seperti di tes (biasanya ada subtes lain di antara menghafal dan menjawab). Lalu jawab: kata yang berawalan huruf tertentu termasuk kategori apa. Setiap huruf awal hanya dipakai satu kata.</p>
+    <div id="hIntro">
+      <div class="setup">
+        <div class="setup-grid">
+          <span class="setup-label" id="lbl-hmem">Hafal</span>
+          <div class="seg" role="group" aria-labelledby="lbl-hmem">
+            <button data-hmem="180" aria-pressed="true">3 menit</button>
+            <button data-hmem="120" aria-pressed="false">2 menit</button>
+          </div>
+          <span class="setup-label" id="lbl-hpause">Jeda</span>
+          <div class="seg" role="group" aria-labelledby="lbl-hpause">
+            <button data-hpause="60" aria-pressed="true">1 menit</button>
+            <button data-hpause="180" aria-pressed="false">3 menit</button>
+            <button data-hpause="0" aria-pressed="false">Tanpa jeda</button>
+          </div>
+        </div>
+      </div>
+      <div class="fc"><button class="btn" id="hStart" type="button">Mulai menghafal</button><span class="note">Kategori dan kata berganti di setiap putaran.</span></div>
+    </div>
+    <div id="hMem" class="mem" hidden>
+      <div class="mem-top"><span>Sisa waktu menghafal <b id="hMemLeft">03:00</b></span><button class="linkbtn" id="hDone" type="button">Sudah hafal, lanjut</button></div>
+      <div class="mem-grid" id="hList"></div>
+    </div>
+    <div id="hPause" class="pauli-card" hidden>
+      <div class="pauli-stat"><span>Jeda <b id="hPauseLeft">01:00</b></span><span id="hPauseStat">0 dijawab</span></div>
+      <p class="note">Jumlahkan dan ketik angka satuannya. Jangan mengulang daftar kata di kepala, kerjakan hitungannya.</p>
+      <div class="pauli-col"><span id="hSum">–</span><span class="line"></span></div>
+      <div class="keypad" id="hKeys"></div>
+      <button class="linkbtn" id="hSkip" type="button">Lewati jeda</button>
+    </div>
+    <div id="hQuiz" class="fc-run" hidden>
+      <div class="fc-top"><span class="note">Soal <b id="hNo">1/20</b></span><div class="fc-track" aria-hidden="true"><i id="hFill" style="width:0"></i></div><button class="linkbtn" id="hStop" type="button">Berhenti</button></div>
+      <p class="hq" id="hQ" aria-live="polite"></p>
+      <div class="hopts" id="hOpts"></div>
+      <span class="note">Keyboard: 1 sampai 5, atau A sampai E</span>
+    </div>
+    <div id="hResult"></div>
+    <h2>Cara menghafal yang lebih awet</h2>
+    <ul>
+      <li><b>Hafalkan huruf awal per kategori, bukan kata satu per satu.</b> Yang ditanya hanya huruf awal, jadi cukup ingat misalnya Buah = A, D, M, R.</li>
+      <li><b>Jadikan huruf awal satu kata atau kalimat aneh.</b> A, D, M, R → "ADaM Rapi". Kalimat yang lucu atau janggal lebih mudah diingat.</li>
+      <li><b>Ulang di kepala sekali per kategori</b> di 30 detik terakhir, lalu berhenti. Saat jeda, fokus ke soal yang sedang dikerjakan.</li>
+    </ul>
+  </section>
+
   <section class="panel" id="p-tips" role="tabpanel" aria-labelledby="t-tips" hidden>
     <h2>Apa saja yang perlu dilatih</h2>
     <div class="tbl stack"><table>
@@ -168,6 +236,7 @@
       <tbody>
         <tr><td>Deret angka, deret huruf, dan hitungan</td><td>Ya, prioritas utama. Paling bisa ditingkatkan dengan latihan.</td></tr>
         <tr><td>Ketelitian (membandingkan kode, menghitung angka)</td><td>Ya, sedikit. Soalnya mudah, yang dinilai cepat dan tidak salah baca.</td></tr>
+        <tr><td>Hafalan kata per kategori</td><td>Ya. Tekniknya bisa dilatih dan skornya cepat naik (tab Hafalan).</td></tr>
         <tr><td>Pauli/Kraepelin</td><td>Ya, sedikit. Cukup supaya terbiasa dengan ritmenya.</td></tr>
         <tr><td>Pola gambar (CFIT, IST)</td><td>Ya. Bentuk soalnya terbatas, jadi cepat naik setelah kenal polanya.</td></tr>
         <tr><td>Verbal dan logika</td><td>Secukupnya. Kenali bentuk soal dan jebakannya.</td></tr>
@@ -220,5 +289,6 @@
 <script src="../quiz/app.js?v=202612101200"></script>
 <script src="pauli.js?v=202612101200"></script>
 <script src="pilih.js?v=202612101200"></script>
+<script src="hafalan.js?v=202612101300"></script>
 </body>
 </html>
