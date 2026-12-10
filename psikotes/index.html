@@ -27,6 +27,12 @@
   .fig{display:block;color:var(--ink);flex:none}
   .figrow .fig:not(.mtx){width:clamp(48px,14vw,64px);height:auto}
   .otext .fig{width:56px;height:56px}
+  .rumus h3{margin:var(--s5) 0 var(--s2)}
+  .rumus .f{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.95em;white-space:nowrap}
+  .rumus .tbl{overflow-x:auto}
+  .rumus .tbl td{vertical-align:top}
+  .rumus tr.trap td:last-child{color:var(--bad,#b42318);font-weight:600}
+  .rumus .note{color:var(--muted);font-size:.9rem;margin-top:var(--s2)}
   .figop{font:700 22px/1 system-ui,sans-serif;color:var(--muted);padding:0 2px}
   .fc{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin:var(--s4) 0}
   .fc[hidden],.fc-run[hidden]{display:none}
@@ -110,6 +116,7 @@
     <button class="tab" role="tab" id="t-pauli" aria-controls="p-pauli" aria-selected="false"><span class="long">Latihan Pauli</span><span class="short">Pauli</span></button>
     <button class="tab" role="tab" id="t-hafal" aria-controls="p-hafal" aria-selected="false"><span class="long">Hafalan</span><span class="short">Hafal</span></button>
     <button class="tab" role="tab" id="t-pilih" aria-controls="p-pilih" aria-selected="false"><span class="long">Pilih cepat</span><span class="short">Pilih</span></button>
+    <button class="tab" role="tab" id="t-rumus" aria-controls="p-rumus" aria-selected="false"><span class="long">Rumus premis</span><span class="short">Rumus</span></button>
     <button class="tab" role="tab" id="t-tips" aria-controls="p-tips" aria-selected="false">Tips</button>
   </div>
   </div>
@@ -230,6 +237,108 @@
     </ul>
   </section>
 
+  <section class="panel rumus" id="p-rumus" role="tabpanel" aria-labelledby="t-rumus" hidden>
+    <h2>Rumus premis dan logika</h2>
+    <p>Catatan untuk soal premis: dari dua atau tiga pernyataan, pilih kesimpulan yang pasti benar. Lambang: <b>p</b> dan <b>q</b> = pernyataan, <b>~p</b> = bukan p, <b>∧</b> = dan, <b>∨</b> = atau, <b>→</b> = jika … maka, <b>↔</b> = jika dan hanya jika.</p>
+
+    <h3>1. Kapan pernyataan majemuk benar</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Bentuk</th><th>Dibaca</th><th>Aturan cepat</th></tr></thead>
+      <tbody>
+        <tr><td class="f">p ∧ q</td><td>p dan q</td><td>Benar hanya jika <b>keduanya benar</b>.</td></tr>
+        <tr><td class="f">p ∨ q</td><td>p atau q</td><td>Salah hanya jika <b>keduanya salah</b>.</td></tr>
+        <tr><td class="f">p → q</td><td>jika p maka q</td><td>Salah hanya jika <b>p benar, q salah</b>. Kalau p salah, pernyataannya selalu benar.</td></tr>
+        <tr><td class="f">p ↔ q</td><td>p jika dan hanya jika q</td><td>Benar jika nilai p dan q <b>sama</b>.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>2. Yang setara (boleh saling ganti)</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Pernyataan</th><th>Setara dengan</th></tr></thead>
+      <tbody>
+        <tr><td class="f">p → q</td><td><span class="f">~q → ~p</span> (kontraposisi) dan <span class="f">~p ∨ q</span></td></tr>
+        <tr><td class="f">p ↔ q</td><td class="f">(p → q) ∧ (q → p)</td></tr>
+        <tr><td>Konvers <span class="f">q → p</span></td><td>Setara dengan invers <span class="f">~p → ~q</span>, tapi <b>tidak</b> setara dengan p → q.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Contoh: "Jika hujan, jalan basah" sama dengan "Jika jalan tidak basah, tidak hujan" dan sama dengan "Tidak hujan atau jalan basah". Tidak sama dengan "Jika jalan basah, hujan".</p>
+
+    <h3>3. Negasi (ingkaran)</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Pernyataan</th><th>Negasinya</th></tr></thead>
+      <tbody>
+        <tr><td class="f">p ∧ q</td><td class="f">~p ∨ ~q</td></tr>
+        <tr><td class="f">p ∨ q</td><td class="f">~p ∧ ~q</td></tr>
+        <tr><td class="f">p → q</td><td><span class="f">p ∧ ~q</span> (bukan "jika p maka tidak q")</td></tr>
+        <tr><td class="f">p ↔ q</td><td class="f">(p ∧ ~q) ∨ (q ∧ ~p)</td></tr>
+        <tr><td>Semua A adalah B</td><td>Sebagian A bukan B (ada A yang bukan B)</td></tr>
+        <tr><td>Sebagian A adalah B</td><td>Tidak ada A yang B (semua A bukan B)</td></tr>
+        <tr><td>Tidak ada A yang B</td><td>Sebagian A adalah B</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Negasi "dan" menjadi "atau", dan sebaliknya. Negasi "semua" menjadi "sebagian … bukan", bukan "semua … tidak".</p>
+
+    <h3>4. Menarik kesimpulan dari jika–maka</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Nama</th><th>Premis</th><th>Kesimpulan</th></tr></thead>
+      <tbody>
+        <tr><td>Modus ponens</td><td class="f">p → q, p</td><td class="f">q</td></tr>
+        <tr><td>Modus tollens</td><td class="f">p → q, ~q</td><td class="f">~p</td></tr>
+        <tr><td>Silogisme (rantai)</td><td class="f">p → q, q → r</td><td class="f">p → r</td></tr>
+        <tr><td>Silogisme disjungtif</td><td class="f">p ∨ q, ~p</td><td class="f">q</td></tr>
+        <tr class="trap"><td>Jebakan 1</td><td class="f">p → q, q</td><td>Tidak dapat disimpulkan (q bisa karena sebab lain)</td></tr>
+        <tr class="trap"><td>Jebakan 2</td><td class="f">p → q, ~p</td><td>Tidak dapat disimpulkan</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Rantai panjang (p → q, q → r, r → s) tetap pakai silogisme: hasilnya p → s. Kalau ada premis "~s", sambung dengan modus tollens: ~p.</p>
+
+    <h3>5. Kalimat yang sering menipu</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Kalimat</th><th>Artinya</th></tr></thead>
+      <tbody>
+        <tr><td>p <b>hanya jika</b> q</td><td class="f">p → q</td></tr>
+        <tr><td>p <b>jika</b> q</td><td class="f">q → p</td></tr>
+        <tr><td>p <b>asalkan</b> q / p <b>bila</b> q</td><td class="f">q → p</td></tr>
+        <tr><td><b>Tidak</b> p <b>kecuali</b> q</td><td class="f">p → q</td></tr>
+        <tr><td>p <b>syarat cukup</b> untuk q</td><td class="f">p → q</td></tr>
+        <tr><td>p <b>syarat perlu</b> untuk q</td><td class="f">q → p</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>6. Silogisme semua, sebagian, tidak ada</h3>
+    <p>Bayangkan tiap kata sebagai lingkaran. B adalah kata yang muncul di kedua premis.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Premis 1</th><th>Premis 2</th><th>Kesimpulan</th></tr></thead>
+      <tbody>
+        <tr><td>Semua A adalah B</td><td>Semua B adalah C</td><td>Semua A adalah C</td></tr>
+        <tr><td>Semua A adalah B</td><td>Tidak ada B yang C</td><td>Tidak ada A yang C</td></tr>
+        <tr><td>Sebagian A adalah B</td><td>Semua B adalah C</td><td>Sebagian A adalah C</td></tr>
+        <tr><td>Sebagian A adalah B</td><td>Tidak ada B yang C</td><td>Sebagian A bukan C</td></tr>
+        <tr><td>Tidak ada A yang B</td><td>Semua C adalah B</td><td>Tidak ada C yang A</td></tr>
+        <tr class="trap"><td>Semua A adalah B</td><td>Sebagian B adalah C</td><td>Tidak dapat disimpulkan</td></tr>
+        <tr class="trap"><td>Semua A adalah B</td><td>Semua C adalah B</td><td>Tidak dapat disimpulkan</td></tr>
+        <tr class="trap"><td>Sebagian A adalah B</td><td>Sebagian B adalah C</td><td>Tidak dapat disimpulkan</td></tr>
+        <tr class="trap"><td>Tidak ada A yang B</td><td>Tidak ada B yang C</td><td>Tidak dapat disimpulkan</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Aturan cepat silogisme</h3>
+    <ul>
+      <li>Dua premis "sebagian" → tidak ada kesimpulan.</li>
+      <li>Dua premis negatif ("tidak ada", "bukan") → tidak ada kesimpulan.</li>
+      <li>Ada satu premis negatif → kesimpulannya harus negatif.</li>
+      <li>Ada satu premis "sebagian" → kesimpulannya paling kuat "sebagian".</li>
+      <li>B harus "disebut semua" minimal sekali (Semua B …, atau Tidak ada … B). Kalau B cuma muncul sebagai "… adalah B" di dua premis, tidak ada kesimpulan.</li>
+      <li>Kesimpulan "semua" tidak bisa dibalik: "Semua A adalah C" tidak berarti "Semua C adalah A". "Sebagian" dan "tidak ada" boleh dibalik.</li>
+    </ul>
+
+    <h3>7. Urutan dan posisi</h3>
+    <ul>
+      <li>Ubah semua pernyataan ke satu arah ("lebih tinggi" saja), lalu tulis garis: A &gt; B &gt; C.</li>
+      <li>"A tidak lebih tinggi dari B" berarti A ≤ B, bisa sama tinggi.</li>
+      <li>Soal duduk melingkar atau berbaris: letakkan dulu orang yang posisinya paling pasti, baru isi sisanya.</li>
+    </ul>
+  </section>
+
   <section class="panel" id="p-tips" role="tabpanel" aria-labelledby="t-tips" hidden>
     <h2>Apa saja yang perlu dilatih</h2>
     <div class="tbl stack"><table>
@@ -250,7 +359,7 @@
       <li><b>Kerjakan yang mudah dulu.</b> Kalau satu soal macet lebih dari 30–60 detik, lewati dan kembali nanti.</li>
       <li><b>Deret huruf:</b> ubah huruf jadi angka (A = 1, E = 5, J = 10, O = 15, T = 20), lalu kerjakan seperti deret angka.</li>
       <li><b>Deret angka:</b> cek berurutan: selisih tetap, perkalian, selisih yang berpola, dua operasi bergantian, lalu dua deret yang disisipkan.</li>
-      <li><b>Logika:</b> waspadai kata <i>sebagian</i> dan pola "jika P maka Q, ternyata Q". Keduanya biasanya berarti tidak dapat disimpulkan.</li>
+      <li><b>Logika:</b> rumus lengkap ada di tab Rumus premis. Waspadai kata <i>sebagian</i> dan pola "jika P maka Q, ternyata Q". Keduanya biasanya berarti tidak dapat disimpulkan.</li>
       <li><b>Pauli:</b> jaga ritme tetap sama dari awal sampai akhir. Yang dinilai kestabilan, bukan hanya kecepatan.</li>
       <li><b>Kepribadian:</b> pernyataan sering diulang dengan kalimat berbeda untuk mengecek konsistensi.</li>
     </ul>
