@@ -27,6 +27,7 @@
   .fig{display:block;color:var(--ink);flex:none}
   .figrow .fig:not(.mtx){width:clamp(48px,14vw,64px);height:auto}
   .otext .fig{width:56px;height:56px}
+  .figop{font:700 22px/1 system-ui,sans-serif;color:var(--muted);padding:0 2px}
   .fc{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin:var(--s4) 0}
   .fc[hidden],.fc-run[hidden]{display:none}
   #fcResult .tbl{margin-bottom:var(--s4)}
@@ -100,7 +101,7 @@
 <div class="wrap">
   <header>
     <h1>Latihan Psikotes</h1>
-    <p class="sub">40 soal tes kemampuan dalam 6 bagian: deret angka dan huruf, hitungan, verbal, logika, pola gambar, dan ketelitian. Setiap paket memakai angka dan kata yang berbeda, dan pembahasan muncul setelah dinilai. Pauli/Kraepelin, hafalan, dan tes kepribadian punya tab sendiri.</p>
+    <p class="sub">42 soal tes kemampuan dalam 6 bagian: deret angka dan huruf, hitungan, verbal, logika, pola gambar, dan ketelitian. Setiap paket memakai angka dan kata yang berbeda, dan pembahasan muncul setelah dinilai. Pauli/Kraepelin, hafalan, dan tes kepribadian punya tab sendiri.</p>
   </header>
 
   <div class="tabbar" id="tabbar">
@@ -120,7 +121,7 @@
         <div class="seg paket" id="paket" role="group" aria-labelledby="lbl-paket"></div>
         <span class="setup-label" id="lbl-mode">Mode</span>
         <div class="seg" role="group" aria-labelledby="lbl-mode">
-          <button data-mode="ujian" aria-pressed="true">Ujian · 40 menit</button>
+          <button data-mode="ujian" aria-pressed="true">Ujian · 42 menit</button>
           <button data-mode="latihan" aria-pressed="false">Latihan</button>
         </div>
         <span class="setup-label" id="lbl-order">Urutan</span>
@@ -274,8 +275,8 @@
   <div class="track" aria-hidden="true"><i id="trackFill"></i></div>
   <div class="in">
     <div class="stat">
-      <span class="count" id="progress">0/40 dijawab</span>
-      <span class="timer" id="timer" title="Timer mulai saat soal pertama dijawab">Sisa 40:00</span>
+      <span class="count" id="progress">0/42 dijawab</span>
+      <span class="timer" id="timer" title="Timer mulai saat soal pertama dijawab">Sisa 42:00</span>
     </div>
     <div class="actions">
       <button class="btn ghost" id="cancel" type="button" hidden>Batalkan</button>
@@ -284,8 +285,8 @@
   </div>
 </div>
 
-<script src="bank.js?v=202612101200"></script>
-<script>window.QUIZ = { bank: window.PsikotesBank, key: 'psikotes', minutes: 40, compactOpts: true };</script>
+<script src="bank.js?v=202612101500"></script>
+<script>window.QUIZ = { bank: window.PsikotesBank, key: 'psikotes', minutes: 42, compactOpts: true };</script>
 <script src="../quiz/app.js?v=202612101200"></script>
 <script src="pauli.js?v=202612101200"></script>
 <script src="pilih.js?v=202612101200"></script>

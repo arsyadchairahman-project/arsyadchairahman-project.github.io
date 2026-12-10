@@ -369,7 +369,7 @@
 
   var G = [
     { id: 'rotasi', topic: 'Rotasi bertahap', gen: function (r) {
-      var k = r.int(0, 1), a0 = 45 * r.int(0, 7), step = r.pick([45, 90, -45, -90]), f = [];
+      var k = r.int(0, 1), a0 = 45 * r.int(0, 7), step = r.pick([45, 90, 135, -45, -90, -135]), f = [];
       for (var i = 0; i < 4; i++) f.push(chiral(k, a0 + i * step, 1));
       var c = a0 + 4 * step;
       return { q: 'Gambar mana yang melanjutkan deret ini?' + row(f.concat(qbox())), correct: chiral(k, c, 1),
@@ -480,6 +480,124 @@
     } }
   ];
 
+  // ---------- 5b. Pola gambar yang lebih sulit ----------
+  function grid3(cells) { // 9 isi sel 64×64, null = tanda tanya
+    var h = '';
+    for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) {
+      var ox = j * 64, oy = i * 64, c = cells[i * 3 + j];
+      h += '<rect x="' + (ox + 2) + '" y="' + (oy + 2) + '" width="60" height="60" rx="5" fill="none" stroke="currentColor" stroke-opacity=".25"/>';
+      h += c === null ? '<text x="' + (ox + 32) + '" y="' + (oy + 42) + '" text-anchor="middle" font-size="28" font-weight="700" fill="currentColor" font-family="system-ui,sans-serif">?</text>'
+        : '<g transform="translate(' + ox + ' ' + oy + ')">' + c + '</g>';
+    }
+    return '<div class="figrow"><svg class="fig mtx" viewBox="0 0 192 192" width="192" height="192" aria-hidden="true" focusable="false">' + h + '</svg></div>';
+  }
+  var SEG = [[12, 32, 52, 32], [32, 12, 32, 52], [14, 14, 50, 50], [50, 14, 14, 50], [14, 14, 50, 14], [14, 50, 50, 50], [14, 14, 14, 50], [50, 14, 50, 50]];
+  function segs(mask) {
+    var h = '';
+    for (var i = 0; i < SEG.length; i++) if (mask & (1 << i)) h += '<line x1="' + SEG[i][0] + '" y1="' + SEG[i][1] + '" x2="' + SEG[i][2] + '" y2="' + SEG[i][3] + '" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>';
+    return h;
+  }
+  function bits(r, k) { var idx = shuffle([0, 1, 2, 3, 4, 5, 6, 7], r).slice(0, k), m = 0; idx.forEach(function (i) { m |= 1 << i; }); return m; }
+  function ngon(sides, fill, rad) { // fill: 0 kosong, 1 titik di tengah, 2 penuh
+    rad = rad || 20;
+    var h = sides === 0 ? '<circle cx="32" cy="32" r="' + rad + '" fill="' + (fill === 2 ? 'currentColor' : 'none') + '" ' + SW + '/>' : poly(32, 33, rad, sides, fill === 2);
+    if (fill === 1) h += '<circle cx="32" cy="33" r="5" fill="currentColor"/>';
+    return h;
+  }
+  var CHIRAL2 = CHIRAL.concat(['-14,-16 6,-16 16,-6 16,16 8,16 8,-4 -14,-4']); // bentuk ketiga: siku berpotongan
+  function chiralF(k, rot, m, solid) {
+    return box('<polygon points="' + CHIRAL2[k] + '" transform="translate(32 32) rotate(' + norm(rot) + ') scale(' + m + ' 1)" fill="' + (solid ? 'currentColor' : 'none') + '" ' + SW + '/>');
+  }
+  function wedge(i, style) { // sektor ke-i dari 8, mulai dari atas, searah jarum jam
+    var a0 = -Math.PI / 2 + i * Math.PI / 4, a1 = a0 + Math.PI / 4, R = 24;
+    var p = 'M32 32 L' + (32 + R * Math.cos(a0)).toFixed(1) + ' ' + (32 + R * Math.sin(a0)).toFixed(1) + ' A' + R + ' ' + R + ' 0 0 1 ' + (32 + R * Math.cos(a1)).toFixed(1) + ' ' + (32 + R * Math.sin(a1)).toFixed(1) + ' Z';
+    return '<path d="' + p + '" fill="currentColor" fill-opacity="' + (style ? '.3' : '1') + '"/>';
+  }
+  function pie(a, b) {
+    var h = '<circle cx="32" cy="32" r="24" fill="none" ' + SW + '/>';
+    for (var i = 0; i < 4; i++) { var t = i * Math.PI / 4 - Math.PI / 2; h += '<line x1="' + (32 - 24 * Math.cos(t)).toFixed(1) + '" y1="' + (32 - 24 * Math.sin(t)).toFixed(1) + '" x2="' + (32 + 24 * Math.cos(t)).toFixed(1) + '" y2="' + (32 + 24 * Math.sin(t)).toFixed(1) + '" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/>'; }
+    return box(wedge(a, 0) + wedge(b, 1) + h);
+  }
+  var SIDES = [{ s: 3, nm: 'segitiga' }, { s: 4, nm: 'persegi' }, { s: 5, nm: 'segi lima' }, { s: 6, nm: 'segi enam' }];
+  var FILLS = ['kosong', 'bertitik', 'hitam penuh'];
+  function dotsIn(sides, k) {
+    var h = poly(32, 33, 25, sides, false);
+    for (var i = 0; i < k; i++) {
+      var t = -Math.PI / 2 + i * 2 * Math.PI / k, rr = k === 1 ? 0 : (k > 5 ? 11 : 9);
+      h += '<circle cx="' + (32 + rr * Math.cos(t)).toFixed(1) + '" cy="' + (33 + rr * Math.sin(t)).toFixed(1) + '" r="3.4" fill="currentColor"/>';
+    }
+    return box(h);
+  }
+
+  var G2 = [
+    { id: 'tumpuk', topic: 'Matriks: gabungan garis', gen: function (r) {
+      var xor = r() < 0.5, op = function (a, b) { return xor ? (a ^ b) : (a | b); }, A = [], B = [];
+      for (var i = 0; i < 3; i++) {
+        var a = bits(r, r.int(2, 3)), b;
+        do { b = bits(r, r.int(2, 3)); } while (a === b || !(a & b) || op(a, b) === 0);
+        A.push(a); B.push(b);
+      }
+      var cells = [];
+      for (i = 0; i < 3; i++) cells.push(segs(A[i]), segs(B[i]), i < 2 ? segs(op(A[i], B[i])) : null);
+      var c = op(A[2], B[2]), seen = {}, wrong = [];
+      seen[c] = 1;
+      [xor ? (A[2] | B[2]) : (A[2] ^ B[2]), A[2] & B[2], A[2], B[2], c ^ 1, c ^ 16, c ^ 4].forEach(function (m) { if (wrong.length < 4 && m && !seen[m]) { seen[m] = 1; wrong.push(box(segs(m))); } });
+      return { q: 'Gambar mana yang tepat untuk mengisi tanda tanya?' + grid3(cells), correct: box(segs(c)), wrong: wrong,
+        sol: xor ? 'Kolom ketiga = kolom pertama ditumpuk dengan kolom kedua, tetapi <b>garis yang ada di keduanya hilang</b>. Cek di baris 1 dan 2: garis yang sama di dua gambar pertama tidak muncul di gambar ketiga.'
+          : 'Kolom ketiga = semua garis dari kolom pertama dan kolom kedua <b>digabung</b>. Garis yang ada di keduanya tetap muncul satu kali.',
+        fast: 'Untuk matriks garis, cek dulu satu garis yang muncul di kolom 1 <i>dan</i> kolom 2. Kalau di kolom 3 garis itu hilang, aturannya "yang sama dihapus". Kalau tetap ada, aturannya "digabung".' };
+    } },
+    { id: 'latin2', topic: 'Matriks: bentuk dan isi', gen: function (r) {
+      var S = shuffle(SIDES, r).slice(0, 3), F = shuffle([0, 1, 2], r), s1 = r.pick([1, 2]), s2 = s1 === 1 ? 2 : 1, cells = [];
+      for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) cells.push(i === 2 && j === 2 ? null : ngon(S[(i * s1 + j) % 3].s, F[(i * s2 + j) % 3]));
+      var sh = S[(2 * s1 + 2) % 3], fl = F[(2 * s2 + 2) % 3], one = function (a, b) { return box(ngon(a.s, b)); };
+      var oS = S.filter(function (x) { return x !== sh; }), oF = [0, 1, 2].filter(function (x) { return x !== fl; });
+      return { q: 'Gambar mana yang tepat untuk mengisi tanda tanya?' + grid3(cells), correct: one(sh, fl),
+        wrong: [one(sh, oF[0]), one(sh, oF[1]), one(oS[0], fl), one(oS[1], oF[0])],
+        sol: 'Ada dua aturan terpisah. <b>Bentuk</b>: setiap baris dan kolom memuat ' + S.map(function (x) { return x.nm; }).join(', ') + ' masing-masing sekali, jadi yang kurang di baris ketiga adalah <b>' + sh.nm + '</b>. <b>Isi</b>: kosong, bertitik, dan hitam juga muncul sekali per baris dan kolom, tapi bergeser dengan pola berbeda, jadi isinya <b>' + FILLS[fl] + '</b>.',
+        fast: 'Selesaikan satu atribut dulu (bentuk), coret pilihan yang salah, baru cek atribut kedua (isi). Jangan mencoba melihat keduanya sekaligus.' };
+    } },
+    { id: 'anagam', topic: 'Analogi gambar', gen: function (r) {
+      var ks = shuffle([0, 1, 2], r), a = 45 * r.int(0, 7), b = 45 * r.int(0, 7), rot = r.pick([90, -90, 180]), swap = r() < 0.6, solidA = r() < 0.5, solidC = r() < 0.5;
+      var A = chiralF(ks[0], a, 1, solidA), B = chiralF(ks[0], a + rot, 1, swap ? !solidA : solidA), C = chiralF(ks[1], b, 1, solidC);
+      var fin = swap ? !solidC : solidC;
+      var arrow = '<span class="figop">:</span>';
+      return { q: 'Gambar pertama berubah menjadi gambar kedua. Gambar ketiga berubah <b>dengan cara yang sama</b> menjadi …' +
+        '<div class="figrow">' + A + arrow + B + '<span class="figop">=</span>' + C + arrow + qbox() + '</div>',
+        correct: chiralF(ks[1], b + rot, 1, fin),
+        wrong: [chiralF(ks[1], b + rot, -1, fin), chiralF(ks[1], b - rot + (rot === 180 ? 90 : 0), 1, fin), chiralF(ks[1], b + rot, 1, !fin), chiralF(ks[1], b, 1, fin)],
+        sol: 'Dari gambar 1 ke 2: bentuk diputar ' + (rot === 180 ? '180°' : '90° ' + arah(rot)) + (swap ? ' <b>dan</b> isinya dibalik (kosong ↔ hitam)' : ', isinya tetap') + '. Terapkan dua perubahan yang sama ke gambar ketiga.',
+        fast: 'Tulis perubahannya dalam kata-kata ("putar kanan, warna dibalik"), lalu cek tiap pilihan terhadap kalimat itu. Pilihan yang hanya memenuhi satu perubahan adalah jebakan.' };
+    } },
+    { id: 'sektor', topic: 'Dua benda bergerak', gen: function (r) {
+      var a0, b0, da, db, ok = false, m8 = function (x) { return ((x % 8) + 8) % 8; };
+      for (var t = 0; t < 50 && !ok; t++) {
+        a0 = r.int(0, 7); b0 = r.int(0, 7); da = r.pick([1, 2, -1]); db = r.pick([-1, -2, 3, 2]);
+        ok = da !== db; for (var i = 0; i < 6 && ok; i++) if (m8(a0 + i * da) === m8(b0 + i * db)) ok = false;
+      }
+      var f = []; for (i = 0; i < 4; i++) f.push(pie(m8(a0 + i * da), m8(b0 + i * db)));
+      var A = m8(a0 + 4 * da), Bp = m8(b0 + 4 * db), seen = {}, wrong = [];
+      seen[A + ',' + Bp] = 1;
+      [[A, m8(Bp + db)], [m8(A + da), Bp], [Bp, A], [A, m8(Bp - db)], [m8(A - da), Bp], [m8(A + 1), m8(Bp + 1)]].forEach(function (p) {
+        if (wrong.length < 4 && p[0] !== p[1] && !seen[p[0] + ',' + p[1]]) { seen[p[0] + ',' + p[1]] = 1; wrong.push(pie(p[0], p[1])); }
+      });
+      var mv = function (d) { return Math.abs(d) + ' sektor ' + arah(d); };
+      return { q: 'Gambar mana yang melanjutkan deret ini?' + row(f.concat(qbox())), correct: pie(A, Bp), wrong: wrong,
+        sol: 'Sektor hitam bergerak ' + mv(da) + ' setiap langkah. Sektor abu-abu bergerak ' + mv(db) + '. Gerakkan masing-masing sekali lagi dari gambar keempat.',
+        fast: 'Lacak sektor hitam sampai selesai, coret pilihan yang salah, baru lacak sektor abu-abu.' };
+    } },
+    { id: 'aturan', topic: 'Gambar yang melanggar aturan', gen: function (r) {
+      var o = r.pick([0, 1, 2]), sides = shuffle([3, 4, 5, 6, 7], r);
+      var odd = sides[4], oddK = odd - o + r.pick([1, -1]);
+      if (oddK < 1) oddK = odd - o + 1;
+      var right = sides.slice(0, 4).map(function (s) { return dotsIn(s, s - o); });
+      var rule = o === 0 ? 'jumlah titik sama dengan jumlah sisi' : 'jumlah titik = jumlah sisi dikurangi ' + o;
+      return { q: 'Empat gambar mengikuti <b>satu aturan yang sama</b>. Gambar mana yang tidak mengikuti aturan itu?', correct: dotsIn(odd, oddK), wrong: right,
+        sol: 'Aturannya: <b>' + rule + '</b>. Gambar yang salah punya ' + odd + ' sisi dan ' + oddK + ' titik, padahal seharusnya ' + (odd - o) + ' titik.',
+        fast: 'Kalau tiap gambar punya dua hal yang bisa dihitung (sisi dan titik), tulis pasangannya: 3-3, 4-4, 5-6. Yang tidak cocok langsung kelihatan.' };
+    } }
+  ];
+
   var SECTIONS = [
     { no: 1, name: 'Deret angka', range: '' },
     { no: 2, name: 'Hitungan', range: '' },
@@ -500,12 +618,16 @@
   T.push({ id: 'kel1', sec: 3, topic: 'Kata yang tidak sekelompok', gen: kelompok(0) });
   T.push({ id: 'kel2', sec: 3, topic: 'Kata yang tidak sekelompok', gen: kelompok(1) });
   LG.forEach(function (t) { T.push({ id: t.id, sec: 4, topic: t.topic, gen: t.gen }); });
-  G.forEach(function (t) { T.push({ id: t.id, sec: 5, topic: t.topic, gen: t.gen }); });
+  var GPOOL = G.concat(G2), GSLOTS = 8;
+  for (var gs = 0; gs < GSLOTS; gs++) T.push({ id: 'gbr' + (gs + 1), sec: 5, topic: 'Pola gambar', slot: gs });
   K.forEach(function (t) { T.push({ id: t.id, sec: 6, topic: t.topic, gen: t.gen }); });
 
   var LETTERS = ['a', 'b', 'c', 'd', 'e'];
   function buildPaper(seed) {
+    // pola gambar: 8 jenis diambil acak (tanpa pengulangan) dari 11 jenis, berbeda per paket
+    var pick = shuffle(GPOOL, makeR((seed * 4241 + 17) >>> 0));
     return T.map(function (tp, i) {
+      if (tp.slot !== undefined) tp = { id: pick[tp.slot].id, sec: 5, topic: pick[tp.slot].topic, gen: pick[tp.slot].gen };
       var r = makeR((seed * 7919 + i * 104729) >>> 0), g = tp.gen(r);
       var opts = shuffle([{ s: g.correct, ok: true }].concat(g.wrong.slice(0, 4).map(function (w) { return { s: w, ok: false }; })), r);
       return { no: i + 1, id: tp.id, model: tp.id, topic: tp.topic, conf: '', badge: '', src: '', syl: '', sec: tp.sec, q: g.q, sol: g.sol, fast: g.fast,
