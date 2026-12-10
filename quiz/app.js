@@ -66,6 +66,8 @@
     state.seed = s; history.replaceState(null, '', urlFor()); load(); window.scrollTo({top:0});
   }
 
+  // opsi pendek (angka, satu kata, gambar) ditata sebagai kisi agar soal tidak terlalu panjang
+  function isCompact(opts){ return opts.every(function(o){ return o.indexOf('<svg') >= 0 || o.replace(/<[^>]+>/g, '').length <= 22; }); }
   function renderList(){
     var list = $('list'); list.innerHTML = '';
     var bySec = state.order === 'topik' && view.every(function(q, i){ return !i || view[i-1].sec <= q.sec; });
@@ -85,7 +87,7 @@
       var h = '<div class="qhead"><span class="qno" id="h' + q.no + '">Soal ' + (idx+1) + '</span>' +
         (q.badge === '' ? '' : '<span class="conf' + (q.conf === 'Tinggi' ? ' hi' : '') + '">' + (q.conf === 'Baru' ? 'Topik silabus, belum pernah keluar' : q.conf === 'SOA' ? 'Pola SOA, belum dipakai PAI' : q.conf === 'Variasi' ? 'Model variasi latihan' : 'Peluang keluar ' + q.conf.toLowerCase()) + '</span>') + '</div>' +
         '<div class="qtopic">' + (q.syl ? 'Silabus ' + q.syl + ' · ' : '') + q.topic + '</div>' +
-        '<div class="qtext">' + q.q + '</div><div class="opts" role="radiogroup" aria-labelledby="h' + q.no + '">';
+        '<div class="qtext">' + q.q + '</div><div class="opts' + (CFG.compactOpts && isCompact(q.options) ? ' compact' : '') + '" role="radiogroup" aria-labelledby="h' + q.no + '">';
       q.options.forEach(function(o, i){
         var cls = 'opt' + (a === i ? ' sel' : '') + (show ? ' locked' : '');
         if (show) { if (i === q.answer) cls += ' right'; else if (a === i) cls += ' wrong'; }

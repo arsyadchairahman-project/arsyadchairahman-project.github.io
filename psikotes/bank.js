@@ -40,6 +40,12 @@
     return out.map(fmt);
   }
   function seq(a) { return a.map(n).join(', ') + ', …'; }
+  function abc(i) { return String.fromCharCode(65 + i); }
+  function abcWrong(c, cands) {
+    var out = [];
+    cands.concat([c + 1, c - 1, c + 2, c - 2, c + 3, c - 3, c + 4, c - 4]).forEach(function (x) { if (out.length < 4 && x >= 0 && x < 26 && x !== c && out.indexOf(x) < 0) out.push(x); });
+    return out.map(abc);
+  }
 
   // ---------- 1. Deret angka ----------
   var D = [
@@ -106,6 +112,24 @@
       return { q: 'Tentukan angka berikutnya: ' + seq(s), correct: n(c), wrong: distract(c, [a + 4 * d1, c - d2 * 2, s[6] + d1]),
         sol: 'Ada dua deret yang disisipkan. Suku ganjil: ' + [s[0], s[2], s[4], s[6]].map(n).join(', ') + ' (+' + d1 + '). Suku genap: ' + [s[1], s[3], s[5]].map(n).join(', ') + ' (' + d2 + '). Suku ke-8 termasuk deret genap: ' + n(s[5]) + ' ' + d2 + ' = <b>' + n(c) + '</b>.',
         fast: 'Kalau angkanya melompat naik-turun, pisahkan suku ganjil dan genap.' };
+    } },
+    { id: 'huruf', topic: 'Deret huruf', gen: function (r) {
+      var k = r.pick([2, 3, 4, 5]), a = r.int(0, 25 - 6 * k), s = [];
+      for (var i = 0; i < 5; i++) s.push(abc(a + i * k));
+      var c = a + 5 * k;
+      return { q: 'Tentukan huruf berikutnya: ' + s.join(', ') + ', …', correct: abc(c),
+        wrong: abcWrong(c, [c - 1, c + 1, c + k, c - k + 1]),
+        sol: 'Setiap huruf melompat ' + k + ' posisi (' + s[3] + ' → ' + s[4] + ' melewati ' + (k - 1) + ' huruf). Jadi setelah ' + s[4] + ' adalah <b>' + abc(c) + '</b>.',
+        fast: 'Ubah huruf jadi angka urutan (A = 1, E = 5, J = 10, O = 15, T = 20). Deret huruf berubah jadi deret angka biasa.' };
+    } },
+    { id: 'hurufseling', topic: 'Deret huruf (dua deret disisipkan)', gen: function (r) {
+      var p = r.int(0, 6), dp = r.pick([1, 2, 3]), q = 25 - r.int(0, 6), dq = r.pick([1, 2]), s = [];
+      for (var i = 0; i < 3; i++) { s.push(abc(p + i * dp)); s.push(abc(q - i * dq)); }
+      var c = p + 3 * dp;
+      return { q: 'Tentukan huruf berikutnya: ' + s.join(', ') + ', …', correct: abc(c),
+        wrong: abcWrong(c, [q - 3 * dq, c + 1, c - 1, c + dp]),
+        sol: 'Ada dua deret bergantian. Posisi ganjil: ' + [s[0], s[2], s[4]].join(', ') + ' (maju ' + dp + '). Posisi genap: ' + [s[1], s[3], s[5]].join(', ') + ' (mundur ' + dq + ' dari Z). Huruf ketujuh ikut deret ganjil: <b>' + abc(c) + '</b>.',
+        fast: 'Kalau deret huruf tampak loncat-loncat jauh, pisahkan posisi ganjil dan genap.' };
     } }
   ];
 
@@ -156,6 +180,13 @@
       return { q: 'Uang ' + rp(total) + ' dibagi kepada Andi, Budi, dan Citra dengan perbandingan ' + a + ' : ' + b + ' : ' + cc + '. Berapa bagian ' + names[who] + '?',
         correct: rp(part), wrong: distract(part, [total / 3, [a, b, cc][(who + 1) % 3] * unit, total - part, part + unit], rp),
         sol: 'Jumlah perbandingan ' + a + ' + ' + b + ' + ' + cc + ' = ' + (a + b + cc) + '. Satu bagian = ' + rp(total) + ' ÷ ' + (a + b + cc) + ' = ' + rp(unit) + '. ' + names[who] + ' mendapat ' + [a, b, cc][who] + ' × ' + rp(unit) + ' = <b>' + rp(part) + '</b>.' };
+    } },
+    { id: 'umur', topic: 'Soal umur', gen: function (r) {
+      var pr = r.pick([[3, 2, 1], [4, 2, 2], [5, 3, 1], [4, 3, 0.5]]), m = pr[0], k = pr[1], a = r.int(3, 9) * 2, t = a * pr[2], dad = m * a;
+      return { q: 'Umur ayah sekarang ' + m + ' kali umur anaknya. ' + t + ' tahun lagi, umur ayah menjadi ' + k + ' kali umur anaknya. Berapa umur anak sekarang?',
+        correct: a + ' tahun', wrong: distract(a, [t + k, a + t, dad - a, a * 2 > dad ? a + 4 : a * 2], function (x) { return n(x) + ' tahun'; }),
+        sol: 'Misalkan umur anak x, ayah ' + m + 'x. ' + t + ' tahun lagi: ' + m + 'x + ' + t + ' = ' + k + '(x + ' + t + '), sehingga ' + (m - k) + 'x = ' + ((k - 1) * t) + ' dan x = <b>' + a + '</b>. Cek: ayah ' + dad + ', ' + t + ' tahun lagi ' + (dad + t) + ' = ' + k + ' × ' + (a + t) + '.',
+        fast: 'Di pilihan ganda, uji pilihan jawaban langsung ke dua kalimat soal. Biasanya lebih cepat daripada menyusun persamaan.' };
     } }
   ];
 
@@ -202,6 +233,28 @@
     ['JAM', 'WAKTU', 'TERMOMETER', 'suhu', ['panas', 'raksa', 'dokter', 'demam'], 'alat ukur dan besaran yang diukur'],
     ['RODA', 'MOBIL', 'SAYAP', 'pesawat', ['bandara', 'pilot', 'langit', 'mesin'], 'bagian dan keseluruhannya']
   ];
+  var KEL = [
+    [['apel', 'mangga', 'jeruk', 'pisang'], 'wortel', 'buah', 'wortel adalah sayuran'],
+    [['meja', 'kursi', 'lemari', 'rak'], 'piring', 'perabot rumah', 'piring adalah alat makan'],
+    [['merah', 'biru', 'kuning', 'hijau'], 'besar', 'warna', 'besar menyatakan ukuran'],
+    [['gitar', 'biola', 'harpa', 'ukulele'], 'seruling', 'alat musik petik atau gesek berdawai', 'seruling ditiup dan tidak berdawai'],
+    [['Senin', 'Rabu', 'Jumat', 'Minggu'], 'Maret', 'nama hari', 'Maret adalah nama bulan'],
+    [['neraca', 'laba rugi', 'arus kas', 'perubahan ekuitas'], 'faktur', 'laporan keuangan', 'faktur adalah dokumen transaksi'],
+    [['gram', 'ons', 'kilogram', 'ton'], 'liter', 'satuan berat', 'liter adalah satuan volume'],
+    [['Merkurius', 'Venus', 'Mars', 'Jupiter'], 'Bulan', 'planet', 'Bulan adalah satelit'],
+    [['elang', 'merpati', 'pipit', 'kakatua'], 'kelelawar', 'burung', 'kelelawar adalah mamalia'],
+    [['segitiga', 'persegi', 'trapesium', 'segi lima'], 'lingkaran', 'bangun bersisi lurus', 'lingkaran tidak punya sisi lurus'],
+    [['Medan', 'Padang', 'Palembang', 'Pekanbaru'], 'Makassar', 'kota di Pulau Sumatra', 'Makassar ada di Sulawesi'],
+    [['premi', 'polis', 'klaim', 'tertanggung'], 'saham', 'istilah asuransi', 'saham adalah istilah pasar modal']
+  ];
+  function kelompok(half) {
+    return function (r) {
+      var lo = half ? KEL.length / 2 : 0, it = KEL[r.int(lo, lo + KEL.length / 2 - 1)];
+      return { q: 'Kata mana yang <b>tidak termasuk kelompoknya</b>?', correct: it[1], wrong: it[0].slice(),
+        sol: 'Empat kata lain adalah ' + it[2] + ', sedangkan <b>' + it[1] + '</b> berbeda: ' + it[3] + '.',
+        fast: 'Cari satu kategori yang memuat empat kata sekaligus. Kata yang tidak masuk kategori itu jawabannya.' };
+    };
+  }
   function verbal(pool, half, kind) {
     return function (r) {
       var lo = half ? Math.ceil(pool.length / 2) : 0, hi = half ? pool.length - 1 : Math.ceil(pool.length / 2) - 1, it = pool[r.int(lo, hi)];
@@ -381,12 +434,59 @@
     } }
   ];
 
+  // ---------- 6. Ketelitian ----------
+  function codeStr(r, kind) {
+    var L = 'ABCDEFGHJKLMNPRSTUVW', d = function () { return String(r.int(0, 9)); }, l = function () { return L[r.int(0, L.length - 1)]; };
+    if (kind === 0) return l() + l() + '-' + d() + d() + d() + d() + '-' + l();
+    return d() + d() + d() + '.' + d() + d() + d() + '.' + d() + d();
+  }
+  function tweak(r, s) {
+    var idx = [], i; for (i = 0; i < s.length; i++) if (/[0-9A-Z]/.test(s[i])) idx.push(i);
+    var at = r.pick(idx), ch = s[at], rep;
+    if (/[0-9]/.test(ch)) { var sw = { '0': '8', '1': '7', '3': '8', '5': '6', '6': '9', '8': '3', '9': '6', '7': '1', '2': '5', '4': '1' }; rep = sw[ch]; }
+    else { var sl = { B: 'D', D: 'B', E: 'F', F: 'E', M: 'N', N: 'M', P: 'R', R: 'P', U: 'V', V: 'U', C: 'G', G: 'C' }; rep = sl[ch] || (ch === 'A' ? 'H' : 'A'); }
+    return s.slice(0, at) + rep + s.slice(at + 1);
+  }
+  function pairs(r, kind, nPairs) {
+    var nSame = r.int(1, nPairs - 1), flags = shuffle(Array.apply(null, Array(nPairs)).map(function (_, i) { return i < nSame; }), r), rows = '';
+    flags.forEach(function (same, i) { var a = codeStr(r, kind); rows += '<tr><td>' + (i + 1) + '</td><td>' + a + '</td><td>' + (same ? a : tweak(r, a)) + '</td></tr>'; });
+    return { nSame: nSame, html: '<div class="pairs"><table><thead><tr><th>No</th><th>Kolom kiri</th><th>Kolom kanan</th></tr></thead><tbody>' + rows + '</tbody></table></div>' };
+  }
+  function countOpts(c, max) {
+    var w = []; [c + 1, c - 1, c + 2, c - 2, c + 3].forEach(function (x) { if (x >= 0 && x <= max && w.length < 4) w.push(x); });
+    for (var x = 0; w.length < 4; x++) if (x !== c && w.indexOf(x) < 0) w.push(x);
+    return w.map(function (x) { return x + ' pasang'; });
+  }
+  var K = [
+    { id: 'teliti1', topic: 'Membandingkan kode', gen: function (r) {
+      var p = pairs(r, 0, 6);
+      return { q: 'Berapa pasang kode yang <b>sama persis</b> antara kolom kiri dan kanan?' + p.html, correct: p.nSame + ' pasang', wrong: countOpts(p.nSame, 6),
+        sol: 'Ada <b>' + p.nSame + '</b> pasang yang sama. Pada pasangan lain, satu karakter diganti dengan karakter yang bentuknya mirip (misalnya 6 dan 9, B dan D, M dan N).',
+        fast: 'Bandingkan per blok kecil (2 sampai 4 karakter), bukan seluruh kode sekaligus. Jari atau penggaris di bawah baris membantu di tes kertas.' };
+    } },
+    { id: 'teliti2', topic: 'Membandingkan angka', gen: function (r) {
+      var p = pairs(r, 1, 6), diff = 6 - p.nSame;
+      return { q: 'Berapa pasang angka yang <b>berbeda</b>?' + p.html, correct: diff + ' pasang', wrong: countOpts(diff, 6),
+        sol: 'Ada ' + p.nSame + ' pasang yang sama, jadi yang berbeda <b>' + diff + '</b> pasang. Perhatikan kata kunci di soal: yang ditanya pasangan berbeda, bukan yang sama.',
+        fast: 'Baca ulang kata kuncinya (sama atau berbeda) sebelum memilih. Ini jebakan yang paling sering.' };
+    } },
+    { id: 'teliti3', topic: 'Menghitung kemunculan', gen: function (r) {
+      var t = r.int(2, 9), g = [], c = 0;
+      for (var i = 0; i < 6; i++) { var b = ''; for (var j = 0; j < 5; j++) { var x = r() < 0.22 ? t : r.int(0, 9); if (x === t) c++; b += x; } g.push(b); }
+      return { q: 'Berapa kali angka <b>' + t + '</b> muncul pada deretan berikut?<div class="digits">' + g.join(' ') + '</div>',
+        correct: String(c), wrong: countOpts(c, 30).map(function (v) { return v.replace(' pasang', ''); }),
+        sol: 'Per kelompok: ' + g.map(function (b) { return b.split('').filter(function (d) { return +d === t; }).length; }).join(' + ') + ' = <b>' + c + '</b>.',
+        fast: 'Hitung per kelompok lima angka lalu jumlahkan. Lebih jarang salah daripada menghitung satu baris panjang.' };
+    } }
+  ];
+
   var SECTIONS = [
     { no: 1, name: 'Deret angka', range: '' },
     { no: 2, name: 'Hitungan', range: '' },
     { no: 3, name: 'Verbal', range: '' },
     { no: 4, name: 'Logika', range: '' },
-    { no: 5, name: 'Pola gambar', range: '' }
+    { no: 5, name: 'Pola gambar', range: '' },
+    { no: 6, name: 'Ketelitian', range: '' }
   ];
   var T = [];
   D.forEach(function (t) { T.push({ id: t.id, sec: 1, topic: t.topic, gen: t.gen }); });
@@ -397,8 +497,11 @@
   T.push({ id: 'ant2', sec: 3, topic: 'Antonim', gen: verbal(ANT, 1, 'ant') });
   T.push({ id: 'ana1', sec: 3, topic: 'Analogi', gen: verbal(ANA, 0, 'ana') });
   T.push({ id: 'ana2', sec: 3, topic: 'Analogi', gen: verbal(ANA, 1, 'ana') });
+  T.push({ id: 'kel1', sec: 3, topic: 'Kata yang tidak sekelompok', gen: kelompok(0) });
+  T.push({ id: 'kel2', sec: 3, topic: 'Kata yang tidak sekelompok', gen: kelompok(1) });
   LG.forEach(function (t) { T.push({ id: t.id, sec: 4, topic: t.topic, gen: t.gen }); });
   G.forEach(function (t) { T.push({ id: t.id, sec: 5, topic: t.topic, gen: t.gen }); });
+  K.forEach(function (t) { T.push({ id: t.id, sec: 6, topic: t.topic, gen: t.gen }); });
 
   var LETTERS = ['a', 'b', 'c', 'd', 'e'];
   function buildPaper(seed) {

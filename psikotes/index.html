@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Latihan Psikotes</title>
-<meta name="description" content="Latihan psikotes: deret angka, hitungan, verbal, logika, pola gambar, dan Pauli/Kraepelin, dengan beberapa paket, kunci jawaban, dan pembahasan.">
+<meta name="description" content="Latihan psikotes: deret angka dan huruf, hitungan, verbal, logika, pola gambar, ketelitian, dan Pauli/Kraepelin, dengan beberapa paket, kunci jawaban, dan pembahasan.">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="../quiz/style.css?v=202612031500">
+<link rel="stylesheet" href="../quiz/style.css?v=202612101200">
 <style>
   .pauli{display:grid;gap:var(--s4)}
   .pauli-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r2,10px);padding:var(--s5);display:grid;gap:var(--s4);justify-items:center;text-align:center}
@@ -41,13 +41,46 @@
   .pauli-flash{animation:pf .25s ease-out}
   @keyframes pf{from{background:var(--accent-soft)}to{background:var(--surface)}}
   @media (prefers-reduced-motion:reduce){.pauli-flash{animation:none}}
+  /* opsi pendek sebagai kisi */
+  .psy .opts.compact{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
+  .psy .opts.compact .opt{min-height:56px}
+  @media (max-width:600px){.psy .opts.compact{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  /* jangan tampilkan garis kaki soal yang kosong */
+  .psy .qfoot:has(.src:empty):not(:has(button)){display:none}
+  /* tabel ketelitian */
+  .pairs{margin-top:var(--s3);max-width:420px}
+  .pairs table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  .pairs th{font-size:.8125rem;font-weight:600;color:var(--muted);text-align:left;padding:var(--s1) var(--s3);border-bottom:1px solid var(--line)}
+  .pairs td{color:var(--ink);padding:6px var(--s3);border-bottom:1px solid var(--line);font:500 1rem/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em}
+  .pairs th:first-child{width:2.5em;white-space:nowrap}
+  .pairs td:first-child{font:500 .875rem/1.4 system-ui,sans-serif;color:var(--muted);width:2.5em;letter-spacing:0}
+  .digits{margin-top:var(--s3);font:500 1.25rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em;word-spacing:.5em;font-variant-numeric:tabular-nums}
+  .refs a{text-underline-offset:3px}
+  /* layar lebar: pengaturan dan nomor soal menempel di kiri, soal di kanan */
+  @media (min-width:1120px){
+    .psy .wrap{max-width:1160px}
+    .psy header .sub{max-width:68ch}
+    .psy .panel:not(#p-quiz){max-width:768px}
+    .psy #p-quiz:not([hidden]){display:grid;grid-template-columns:300px minmax(0,1fr);gap:0 var(--s6);align-items:start}
+    .psy #p-quiz .setup{grid-column:1;grid-row:1 / span 2;position:sticky;top:76px;max-height:calc(100vh - 76px - var(--bar-h) - var(--s5));overflow:auto;overscroll-behavior:contain}
+    .psy #result,.psy #list{grid-column:2;min-width:0}
+    .psy #list .secdiv:first-child{margin-top:0}
+    .psy .setup-grid{grid-template-columns:minmax(0,1fr);gap:var(--s1)}
+    .psy .setup-label{margin-top:var(--s2)}
+    .psy .setup-label:first-child{margin-top:0}
+    .psy .seg{width:100%}
+    .psy .seg.paket button{min-width:0}
+    .psy .grid-nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+    .psy .grid-nav a{height:32px}
+    .psy .bar .in{max-width:1160px}
+  }
 </style>
 </head>
-<body>
+<body class="psy">
 <div class="wrap">
   <header>
     <h1>Latihan Psikotes</h1>
-    <p class="sub">32 soal tes kemampuan seperti di psikotes rekrutmen: deret angka, hitungan, verbal, logika, dan pola gambar. Setiap paket memakai angka dan kata yang berbeda. Kunci dan pembahasan muncul setelah dinilai. Ada juga latihan Pauli/Kraepelin dan latihan memilih cepat untuk tes kepribadian.</p>
+    <p class="sub">40 soal tes kemampuan dalam 6 bagian: deret angka dan huruf, hitungan, verbal, logika, pola gambar, dan ketelitian. Setiap paket memakai angka dan kata yang berbeda, dan pembahasan muncul setelah dinilai. Pauli/Kraepelin dan tes kepribadian punya tab sendiri.</p>
   </header>
 
   <div class="tabbar" id="tabbar">
@@ -66,7 +99,7 @@
         <div class="seg paket" id="paket" role="group" aria-labelledby="lbl-paket"></div>
         <span class="setup-label" id="lbl-mode">Mode</span>
         <div class="seg" role="group" aria-labelledby="lbl-mode">
-          <button data-mode="ujian" aria-pressed="true">Ujian · 35 menit</button>
+          <button data-mode="ujian" aria-pressed="true">Ujian · 40 menit</button>
           <button data-mode="latihan" aria-pressed="false">Latihan</button>
         </div>
         <span class="setup-label" id="lbl-order">Urutan</span>
@@ -133,7 +166,8 @@
     <div class="tbl stack"><table>
       <thead><tr><th>Jenis tes</th><th>Perlu latihan?</th></tr></thead>
       <tbody>
-        <tr><td>Deret angka dan hitungan</td><td>Ya, prioritas utama. Paling bisa ditingkatkan dengan latihan.</td></tr>
+        <tr><td>Deret angka, deret huruf, dan hitungan</td><td>Ya, prioritas utama. Paling bisa ditingkatkan dengan latihan.</td></tr>
+        <tr><td>Ketelitian (membandingkan kode, menghitung angka)</td><td>Ya, sedikit. Soalnya mudah, yang dinilai cepat dan tidak salah baca.</td></tr>
         <tr><td>Pauli/Kraepelin</td><td>Ya, sedikit. Cukup supaya terbiasa dengan ritmenya.</td></tr>
         <tr><td>Pola gambar (CFIT, IST)</td><td>Ya. Bentuk soalnya terbatas, jadi cepat naik setelah kenal polanya.</td></tr>
         <tr><td>Verbal dan logika</td><td>Secukupnya. Kenali bentuk soal dan jebakannya.</td></tr>
@@ -144,6 +178,7 @@
     <h2>Saat mengerjakan</h2>
     <ul>
       <li><b>Kerjakan yang mudah dulu.</b> Kalau satu soal macet lebih dari 30–60 detik, lewati dan kembali nanti.</li>
+      <li><b>Deret huruf:</b> ubah huruf jadi angka (A = 1, E = 5, J = 10, O = 15, T = 20), lalu kerjakan seperti deret angka.</li>
       <li><b>Deret angka:</b> cek berurutan: selisih tetap, perkalian, selisih yang berpola, dua operasi bergantian, lalu dua deret yang disisipkan.</li>
       <li><b>Logika:</b> waspadai kata <i>sebagian</i> dan pola "jika P maka Q, ternyata Q". Keduanya biasanya berarti tidak dapat disimpulkan.</li>
       <li><b>Pauli:</b> jaga ritme tetap sama dari awal sampai akhir. Yang dinilai kestabilan, bukan hanya kecepatan.</li>
@@ -155,6 +190,13 @@
       <li>CV cetak untuk berjaga-jaga, air minum, dan makanan ringan.</li>
       <li>Datang 30–45 menit lebih awal, tidur cukup, dan sarapan.</li>
     </ul>
+    <h2>Referensi soal dari luar</h2>
+    <p>Artikel kumpulan contoh soal untuk variasi tambahan setelah paket di sini selesai. Isinya dari penulis masing-masing dan tidak dicek di sini.</p>
+    <ul class="refs">
+      <li><a href="https://tirto.id/contoh-soal-psikotes-kerja-dan-kunci-jawabannya-hcdQ" target="_blank" rel="noopener">Tirto: contoh soal psikotes kerja dan kunci jawabannya</a></li>
+      <li><a href="https://www.detik.com/sulsel/berita/d-7300849/60-contoh-soal-psikotes-lengkap-dengan-jawaban-serta-pembahasannya" target="_blank" rel="noopener">Detik: 60 contoh soal psikotes dengan pembahasan</a></li>
+      <li><a href="https://glints.com/id/lowongan/contoh-soal-psikotes-jawaban/" target="_blank" rel="noopener">Glints: contoh soal psikotes dan jawabannya</a></li>
+    </ul>
     <div class="callout"><p><b>Ini latihan, bukan bocoran.</b> Soal di halaman ini dibuat untuk mengenali bentuk soal tes kemampuan yang umum. Soal di tes sungguhan bisa berbeda bentuk dan tingkat kesulitannya.</p></div>
   </section>
 </div>
@@ -163,8 +205,8 @@
   <div class="track" aria-hidden="true"><i id="trackFill"></i></div>
   <div class="in">
     <div class="stat">
-      <span class="count" id="progress">0/32 dijawab</span>
-      <span class="timer" id="timer" title="Timer mulai saat soal pertama dijawab">Sisa 35:00</span>
+      <span class="count" id="progress">0/40 dijawab</span>
+      <span class="timer" id="timer" title="Timer mulai saat soal pertama dijawab">Sisa 40:00</span>
     </div>
     <div class="actions">
       <button class="btn ghost" id="cancel" type="button" hidden>Batalkan</button>
@@ -173,10 +215,10 @@
   </div>
 </div>
 
-<script src="bank.js?v=202612031500"></script>
-<script>window.QUIZ = { bank: window.PsikotesBank, key: 'psikotes', minutes: 35 };</script>
-<script src="../quiz/app.js?v=202612031500"></script>
-<script src="pauli.js?v=202612031500"></script>
-<script src="pilih.js?v=202612031500"></script>
+<script src="bank.js?v=202612101200"></script>
+<script>window.QUIZ = { bank: window.PsikotesBank, key: 'psikotes', minutes: 40, compactOpts: true };</script>
+<script src="../quiz/app.js?v=202612101200"></script>
+<script src="pauli.js?v=202612101200"></script>
+<script src="pilih.js?v=202612101200"></script>
 </body>
 </html>
