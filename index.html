@@ -39,6 +39,9 @@
   --ok: #0f7f59;
   --navy: #1d2563;
   --on-accent: #ffffff;
+  --amb: #e8a21a;
+  --amb-ink: #8a5c0a;
+  --amb-soft: #fde7b0;
   --s1: #3a46c9;
   --s2: #1d2563;
   --grid: #e6e9f3;
@@ -62,14 +65,14 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0c1028; --surface: #1b2248; --panel: #151b3b; --ink: #e9ebf8; --muted: #a0a7cf;
-    --rule: #262e5e; --accent: #9aa5ff; --mark: #c9cfff; --ok: #55d6a6; --navy: #141a46; --on-accent: #0c1028; --s1: #9aa5ff; --s2: #c9cfff; --grid: #1b2248; --band: #151b3b; --band-surface: #1b2248;
+    --rule: #262e5e; --accent: #9aa5ff; --mark: #c9cfff; --ok: #55d6a6; --navy: #141a46; --on-accent: #0c1028; --amb: #f4b740; --amb-ink: #f4b740; --amb-soft: rgba(244, 183, 64, 0.26); --s1: #9aa5ff; --s2: #c9cfff; --grid: #1b2248; --band: #151b3b; --band-surface: #1b2248;
     --frame: #0c1028; --frame-line: #262e5e; --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px -18px rgba(0, 0, 0, 0.6);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0c1028; --surface: #1b2248; --panel: #151b3b; --ink: #e9ebf8; --muted: #a0a7cf;
-  --rule: #262e5e; --accent: #9aa5ff; --mark: #c9cfff; --ok: #55d6a6; --navy: #141a46; --on-accent: #0c1028; --s1: #9aa5ff; --s2: #c9cfff; --grid: #1b2248; --band: #151b3b; --band-surface: #1b2248;
+  --rule: #262e5e; --accent: #9aa5ff; --mark: #c9cfff; --ok: #55d6a6; --navy: #141a46; --on-accent: #0c1028; --amb: #f4b740; --amb-ink: #f4b740; --amb-soft: rgba(244, 183, 64, 0.26); --s1: #9aa5ff; --s2: #c9cfff; --grid: #1b2248; --band: #151b3b; --band-surface: #1b2248;
   --frame: #0c1028; --frame-line: #262e5e; --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px -18px rgba(0, 0, 0, 0.6);
   color-scheme: dark;
 }
@@ -227,6 +230,7 @@ h1 {
   --accent: #aab4ff;
   --mark: #c9cfff;
   --ok: #55d6a6;
+  --amb-ink: #f4b740;
   --surface: rgba(255, 255, 255, 0.08);
   --panel: rgba(255, 255, 255, 0.06);
   color: var(--ink);
@@ -241,7 +245,7 @@ h1 {
 }
 .hero .cv, .contact-sec .cv { color: var(--navy); }
 .hero ::selection, .contact-sec ::selection { background: rgba(170, 180, 255, 0.35); color: #fff; }
-.hero .avatar { border: 3px solid rgba(255, 255, 255, 0.85); }
+.hero .avatar { border: 3px solid var(--amb); }
 /* Light bands alternate with the plain page colour */
 .band { background: var(--band); --surface: var(--band-surface); }
 .band .tab[aria-selected="true"], .band .tab:hover { background: var(--surface); }
@@ -287,7 +291,13 @@ h3.sub {
 .rows { display: grid; gap: 2.25rem; }
 .row, .edu { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0 2rem; }
 .period { font-family: var(--f-mono); font-size: var(--s-xs); color: var(--muted); padding-top: 0.3rem; font-variant-numeric: tabular-nums; line-height: 1.5; }
-.period .now { color: var(--mark); font-weight: 500; }
+.period .now { color: var(--amb-ink); font-weight: 600; }
+/* Yellow is the second voice: a highlighter under section titles, the hero and contact hooks, and what is current */
+.y { color: var(--amb-ink); }
+main > section:not(.contact-sec) h2 {
+  background: linear-gradient(transparent 62%, var(--amb-soft) 62%, var(--amb-soft) 88%, transparent 88%);
+  padding: 0 0.08em; margin-inline: -0.08em;
+}
 .row { scroll-margin-top: calc(var(--nav-h) + 16px); }
 .row h3 { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.25rem, 2vw, 1.4rem); letter-spacing: -0.015em; line-height: 1.2; margin: 0; text-wrap: balance; }
 .who { display: flex; align-items: center; gap: 1rem; }
@@ -324,7 +334,7 @@ h3.sub {
 .tab[aria-selected="true"] { border-left-color: var(--accent); background: var(--surface); box-shadow: 0 1px 2px rgba(29, 37, 99, 0.06), 0 4px 12px -6px rgba(29, 37, 99, 0.16); }
 .tab[aria-selected="true"] b { color: var(--accent); }
 .panel { min-width: 0; }
-.byline { margin: 0.6rem 0 0; font-size: var(--s-sm); color: var(--mark); font-weight: 500; }
+.byline { margin: 0.6rem 0 0; font-size: var(--s-sm); color: var(--amb-ink); font-weight: 600; }
 .panel h3 { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.4rem, 2.6vw, 1.9rem); letter-spacing: -0.015em; line-height: 1.15; margin: 0; text-wrap: balance; }
 .credit { font-size: var(--s-sm); color: var(--muted); margin: 0.15rem 0 0; }
 .panel p.sum { margin: 1rem 0 0; max-width: 68ch; }
@@ -402,8 +412,8 @@ h3.sub {
 .bars.cols .hb { padding: 0.35rem 0.3rem; } .bars.cols .hb .bar i { height: 1.6rem; } .bars.cols .hb .bar { font-family: var(--f-display); font-weight: 700; font-size: 1rem; }
 .hb .bar b { font-weight: inherit; position: relative; z-index: 1; padding: 0 0.15rem; margin-left: -0.15rem; border-radius: 2px; background: var(--bg); }
 .hb:hover .bar b, .hb:focus-visible .bar b, .hb.on .bar b { background: transparent; }
-.avg { position: absolute; top: -1.1rem; bottom: 0; border-left: 1.5px dashed var(--mark); pointer-events: none; }
-.avg span { position: absolute; top: 0; left: 0.3rem; font-size: 0.75rem; font-weight: 600; color: var(--mark); white-space: nowrap; line-height: 1; }
+.avg { position: absolute; top: -1.1rem; bottom: 0; border-left: 1.5px dashed var(--amb-ink); pointer-events: none; }
+.avg span { position: absolute; top: 0; left: 0.3rem; font-size: 0.75rem; font-weight: 600; color: var(--amb-ink); white-space: nowrap; line-height: 1; }
 .hrc .out { grid-template-columns: minmax(0, 1fr); min-height: 3.2rem; }
 .hrc .src { margin: 0.75rem 0 0; font-size: var(--s-xs); color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .hb .bar i { transition: none; } }
@@ -520,7 +530,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <div class="wrap">
     <div class="intro">
       <div>
-        <p class="gtkm">Get to know me</p>
+        <p class="gtkm">Get to <span class="y">know me</span></p>
         <div class="id">
           <img class="avatar" src="photo.jpg" width="80" height="80" alt="Portrait of Muhammad Arsyad As-Shadiqi Chairahman">
           <div>
@@ -891,7 +901,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   <section id="contact" class="contact-sec">
     <div class="wrap">
       <div>
-        <h2 class="cta">Hiring for an actuarial, risk or data analyst role? Let's talk.</h2>
+        <h2 class="cta">Hiring for an actuarial, risk or data analyst role? <span class="y">Let's talk.</span></h2>
         <p class="cta-sub">Email is the fastest way to reach me. My CV has the full details.</p>
         <div class="actions">
           <a class="cv" href="mailto:shadiqiarsyad@gmail.com?subject=Opportunity%20for%20Muhammad%20Arsyad%20As-Shadiqi%20Chairahman">Email me</a>
