@@ -35,6 +35,7 @@ Insurance-side actuarial experience (current actuarial intern at Asuransi ASEI w
 - A public copy of the CV without the phone number is published; the phone number must not appear on the site.
 - Link preview card (`og-card.png`) shows name, role, GPA and PAI exams; it must be kept in sync with the page when facts change.
 - No replica dashboards from internships (owner decision: confidentiality and no invented numbers).
+- The insurer liquidity stress-test project (Python time series, compound Poisson Monte Carlo and a Streamlit dashboard on synthetic data, Dec 2026; repo ai-risk-forecasting-lab) is a personal project, labelled "Personal project". The PCA/ML stock project was removed from the site at the owner's request.
 - The HR analytics project (SQL + Power BI on a synthetic NgulikData dataset, Dec 2026) is a personal project, labelled "Personal project". All other projects except the thesis are team work by 4 students (Monte Carlo and option-spread papers also list a faculty supervisor as fifth author) and must stay labelled as such. The Monte Carlo paper is a draft, not published.
 - Thesis code publication is on hold (IPB holds thesis copyright).
 - Owner wants intro and About kept short and unembellished; the thesis is the only solo research project, the HR analytics project is personal, and team projects must not be presented as individual skills (About table marks them "team").

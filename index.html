@@ -357,7 +357,7 @@ main > section:not(.contact-sec) h2 {
 .shot { margin: 1.75rem 0 0; max-width: 44rem; }
 .shot img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px var(--rule), 0 8px 22px -12px rgba(29, 37, 99, 0.35); }
 .shot figcaption { margin-top: 0.5rem; font-size: var(--s-xs); color: var(--muted); }
-.panel .more + .more { margin-left: 0.5rem; }
+.panel .more { margin-right: 0.5rem; }
 .more { display: inline-flex; margin-top: 1.25rem; }
 
 /* Scenario explorer: the 2x2 premium table is the control */
@@ -576,10 +576,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
           <thead><tr><th scope="col">What I do</th><th scope="col">Where it shows</th></tr></thead>
           <tbody>
             <tr><th scope="row">Reserving and pricing</th><td><a href="#exp-asei">ASEI internship</a> · <a href="#projects" data-open="thesis">Thesis</a></td></tr>
-            <tr><th scope="row">Stochastic and risk modeling</th><td><a href="#projects" data-open="thesis">CIR model</a> · <a href="#projects" data-open="montecarlo">VaR / TVaR</a> <span class="team">team</span> · <a href="#projects" data-open="options">Option hedging</a> <span class="team">team</span></td></tr>
+            <tr><th scope="row">Stochastic and risk modeling</th><td><a href="#projects" data-open="thesis">CIR model</a> · <a href="#projects" data-open="liquidity">Liquidity stress test</a> · <a href="#projects" data-open="montecarlo">VaR / TVaR</a> <span class="team">team</span> · <a href="#projects" data-open="options">Option hedging</a> <span class="team">team</span></td></tr>
             <tr><th scope="row">Data validation in Python</th><td><a href="#exp-lps">LPS internship</a></td></tr>
             <tr><th scope="row">SQL cleaning and analysis</th><td><a href="#projects" data-open="hr">HR analytics</a></td></tr>
-            <tr><th scope="row">Dashboards and reporting</th><td><a href="#exp-bri">BRI internship</a> · <a href="#projects" data-open="hr">Power BI dashboard</a></td></tr>
+            <tr><th scope="row">Dashboards and reporting</th><td><a href="#exp-bri">BRI internship</a> · <a href="#projects" data-open="hr">Power BI dashboard</a> · <a href="#projects" data-open="liquidity">Streamlit dashboard</a></td></tr>
           </tbody>
         </table>
       </div>
@@ -694,10 +694,10 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <p class="hint" id="tabs-hint">5 projects. Pick one to open it.</p>
         <div class="tabs" role="tablist" aria-label="Projects" aria-describedby="tabs-hint">
           <button class="tab" role="tab" id="tab-thesis" aria-controls="p-thesis" aria-selected="true" data-key="thesis"><b>Reversionary Annuity Pricing</b><span>Thesis · Life contingencies</span></button>
+          <button class="tab" role="tab" id="tab-liquidity" aria-controls="p-liquidity" aria-selected="false" tabindex="-1" data-key="liquidity"><b>Insurer Liquidity Stress Test</b><span>Personal · Python, Monte Carlo</span></button>
           <button class="tab" role="tab" id="tab-hr" aria-controls="p-hr" aria-selected="false" tabindex="-1" data-key="hr"><b>Employee Turnover Analysis</b><span>Personal · SQL, Power BI</span></button>
           <button class="tab" role="tab" id="tab-montecarlo" aria-controls="p-montecarlo" aria-selected="false" tabindex="-1" data-key="montecarlo"><b>Monte Carlo Variance Reduction</b><span>Team of 4 · Risk modeling</span></button>
           <button class="tab" role="tab" id="tab-options" aria-controls="p-options" aria-selected="false" tabindex="-1" data-key="options"><b>Option Spreads for Gold Futures</b><span>Team of 4 · Derivatives</span></button>
-          <button class="tab" role="tab" id="tab-pca" aria-controls="p-pca" aria-selected="false" tabindex="-1" data-key="pca"><b>PCA and Machine Learning</b><span>Team of 4 · ML</span></button>
         </div>
         </div>
 
@@ -748,6 +748,37 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             </dl>
             <ul class="tags"><li>Multi-life contingencies</li><li>CIR model</li><li>OLS</li><li>MAPE</li><li>TMI 2023</li></ul>
             <a class="ghost more" href="https://drive.google.com/file/d/1QIe2NTbcRRrfP33RXW3Hjyrlln9e9J6V/view?usp=sharing" target="_blank" rel="noopener">Read the thesis ↗</a>
+          </article>
+
+          <article class="panel" role="tabpanel" id="p-liquidity" aria-labelledby="tab-liquidity">
+            <h3>Cashflow Forecasting and Liquidity Stress Testing for an Insurer</h3>
+            <p class="byline">Python and Streamlit · Dec 2026</p>
+            <p class="credit">Personal project · synthetic data for a fictional general insurer</p>
+            <p class="sum">Asked two questions a treasury team faces: how far ahead can monthly cashflow be forecast, and how much liquid cash is enough for the next 12 months? Compared naive baselines, ETS, SARIMA and gradient boosting with a rolling-origin backtest, then fitted lognormal claim sizes and Poisson claim counts by maximum likelihood and simulated 10,000 compound-Poisson years under base, adverse and severe scenarios. The model runs in an interactive Streamlit dashboard.</p>
+            <table class="ledger">
+              <thead><tr><th scope="col">Result</th><th scope="col">Value</th></tr></thead>
+              <tbody>
+              <tr><th scope="row">MASE of SARIMA on 24 months of premium vs. seasonal naive</th><td>0.62 vs 1.76</td></tr>
+              <tr><th scope="row">12-month probability of falling below the cash buffer: base, adverse, severe</th><td>0.2%, 25%, 83%</td></tr>
+              <tr><th scope="row">Extra starting cash to bring the severe case under 5%</th><td>IDR 47 bn</td></tr>
+              </tbody>
+            </table>
+            <p class="panel-h">What the analysis found</p>
+            <ol class="findings">
+              <li><span><b>Premium can be forecast to within about 4% a month,</b> and the error did not grow over a 12-month horizon. The largest misses were one-off spikes no seasonal pattern predicts.</span></li>
+              <li><span><b>Machine learning did not beat SARIMA.</b> With about 100 monthly rows, gradient boosting scored no better than repeating last year, while SARIMA has trend and seasonality built in.</span></li>
+              <li><span><b>A market shock matters more than claims.</b> A 25% equity drop alone lifts the breach probability to 12.6%, against 0.5–1.9% for premium, claim frequency or claim size; combined, the stresses reach 83%.</span></li>
+            </ol>
+            <dl class="meta">
+              <div><dt>Data</dt><dd>Simulated monthly cashflow 2015–2025, 16,614 individual claims 2023–2025, daily equity index 2019–2025</dd></div>
+              <div><dt>Method</dt><dd>STL, ADF, ETS, SARIMA, MASE; lognormal and Poisson MLE, compound Poisson Monte Carlo, VaR and Expected Shortfall</dd></div>
+              <div><dt>Limits</dt><dd>Synthetic data; months treated as independent; the 80% forecast interval covered only 62%</dd></div>
+            </dl>
+            <ul class="tags"><li>Time series</li><li>SARIMA</li><li>Monte Carlo</li><li>Compound Poisson</li><li>VaR / ES</li><li>Streamlit</li></ul>
+            <ul class="used" aria-label="Tools used"><li><img src="assets/logos/python.svg" width="14" height="14" alt="">Python</li></ul>
+            <a class="ghost more" href="https://ai-risk-forecasting-lab-hhtduu86mwnnyngnrql8sv.streamlit.app/" target="_blank" rel="noopener">Open the live dashboard ↗</a>
+            <a class="ghost more" href="https://github.com/arsyadchairahman-project/ai-risk-forecasting-lab" target="_blank" rel="noopener">View on GitHub ↗</a>
+            <a class="ghost more" href="assets/projects/liquidity-dashboard.webp" target="_blank" rel="noopener">Dashboard screenshot ↗</a>
           </article>
 
           <article class="panel" role="tabpanel" id="p-hr" aria-labelledby="tab-hr">
@@ -843,15 +874,6 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             </ol>
             <ul class="tags"><li>Black-76</li><li>Option spreads</li><li>Gold futures</li><li>Probability of profit</li></ul>
             <a class="ghost more" href="https://ipb.link/pkd-project" target="_blank" rel="noopener">View project ↗</a>
-          </article>
-
-          <article class="panel" role="tabpanel" id="p-pca" aria-labelledby="tab-pca">
-            <h3>PCA and Machine Learning for Stock Prediction</h3>
-            <p class="byline">Machine learning · Apr 2025 – Jun 2025</p>
-            <p class="credit">Course project · team of 4 students</p>
-            <p class="sum">Measured the prediction accuracy of Ridge Regression, K-Nearest Neighbors, Random Forest and XGBoost on AMD stock data from 2014 to 2024, before and after reducing dimensions with principal component analysis.</p>
-            <ul class="tags"><li>PCA</li><li>XGBoost</li><li>Random Forest</li><li>Ridge</li><li>KNN</li></ul>
-            <a class="ghost more" href="https://ipb.link/amp-project" target="_blank" rel="noopener">View project ↗</a>
           </article>
         </div>
       </div>
